@@ -1,0 +1,351 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1980" width="1400" height="1980" font-family="Segoe UI, system-ui, -apple-system, Helvetica, Arial, sans-serif">
+  <title>Defender detection by route (Defender Agent 365 and Defender for AI Services): agent vs. model, direct vs. AI gateway</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .subtitle { font-size: 13px; fill: #94a3b8; }
+      .col { font-size: 12px; font-weight: 700; fill: #94a3b8; letter-spacing: 0.04em; }
+      .lane { font-size: 15px; font-weight: 700; fill: #f1f5f9; }
+      .h2 { font-size: 13px; font-weight: 700; fill: #f1f5f9; }
+      .t { font-size: 12px; fill: #e2e8f0; }
+      .s { font-size: 11px; fill: #94a3b8; }
+      .si { font-size: 11px; fill: #64748b; font-style: italic; }
+      .mono { font-family: Consolas, "Cascadia Mono", Menlo, monospace; font-size: 11px; fill: #cbd5e1; }
+      .k { font-size: 11px; font-weight: 700; fill: #cbd5e1; }
+      .pill { font-size: 10.5px; font-weight: 700; fill: #ffffff; }
+      .flow { stroke: #94a3b8; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .code { font-family: Consolas, "Cascadia Mono", Menlo, monospace; font-size: 10.5px; fill: #94a3b8; }
+      .hl { fill: #e2b866; }
+      .snipt { font-size: 10px; font-weight: 700; fill: #64748b; letter-spacing: 0.05em; }
+      .detsrc { font-size: 10px; font-weight: 700; fill: #f1f5f9; letter-spacing: 0.03em; }
+      .detlbl { font-size: 10px; font-weight: 700; fill: #64748b; letter-spacing: 0.06em; }
+      .dfa { font-size: 9.5px; font-weight: 700; letter-spacing: 0.02em; }
+      .bypass { stroke: #64748b; stroke-width: 1.4; fill: none; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="1860" fill="#0b1120"/>
+  <text x="30" y="40" class="title">Prompt Shields &amp; Defender signals — agent vs. model, direct vs. AI gateway</text>
+  <text x="30" y="62" class="subtitle">Jailbreak and ASCII-smuggling prompts · backend gpt-5.6-luna with Microsoft.DefaultV2 · lab test, November 2026</text>
+
+  <!-- column headers -->
+  <text x="101" y="100" text-anchor="middle" class="col">CALLER</text>
+  <text x="305" y="100" text-anchor="middle" class="col">FOUNDRY AGENT SERVICE</text>
+  <text x="535" y="100" text-anchor="middle" class="col">AI GATEWAY</text>
+  <text x="770" y="100" text-anchor="middle" class="col">MODEL DEPLOYMENT</text>
+  <text x="1142" y="100" text-anchor="middle" class="col">WHAT DEFENDER RECORDS</text>
+
+  <!-- ================= Lane 1: agent -> model direct ================= -->
+  <rect x="20" y="115" width="1360" height="275" rx="12" fill="#111827" stroke="#1f2937"/>
+  <text x="36" y="141" class="lane">1 · Agent → model direct</text>
+  <text x="1364" y="141" text-anchor="end" class="detsrc"><tspan class="detlbl">DETECTION SOURCE  </tspan>Defender Agent 365</text>
+  <text x="36" y="158" class="s">prompt agents · model = Foundry deployment · guardrail inherited or assigned</text>
+
+  <rect x="36" y="175" width="130" height="90" rx="10" fill="#1e293b" stroke="#64748b"/>
+  <text x="101" y="203" text-anchor="middle" class="h2">Client</text>
+  <text x="101" y="221" text-anchor="middle" class="s">Responses API</text>
+  <text x="101" y="236" text-anchor="middle" class="mono">agent_reference</text>
+
+  <rect x="200" y="175" width="210" height="90" rx="10" fill="#2a1215" stroke="#a84f4f" stroke-width="1.5"/>
+  <text x="305" y="196" text-anchor="middle" class="h2">Agent guardrail · Prompt Shields</text>
+  <text x="305" y="212" text-anchor="middle" class="s">inherited from deployment (DefaultV2)</text>
+  <rect x="245" y="221" width="120" height="19" rx="9" fill="#a34848"/>
+  <text x="305" y="234" text-anchor="middle" class="pill">BLOCKED at input</text>
+  <text x="305" y="256" text-anchor="middle" class="s">agent never runs</text>
+
+  <path d="M166,220 L198,220" class="flow"/>
+  <path d="M410,220 L658,220" class="bypass"/>
+  <text x="535" y="212" text-anchor="middle" class="si">request ends at the agent boundary</text>
+
+  <rect x="660" y="175" width="220" height="90" rx="10" fill="#111827" stroke="#64748b" stroke-dasharray="5 4"/>
+  <rect x="640" y="271" width="260" height="18" rx="9" fill="#13261b" stroke="#3f7d5a"/>
+  <text x="770" y="283.5" text-anchor="middle" class="dfa" fill="#9fd3b0">Defender Agent 365 · block recorded as behavior</text>
+  <text x="770" y="196" text-anchor="middle" class="h2">Deployment guardrail</text>
+  <text x="770" y="212" text-anchor="middle" class="mono">gpt-5.6-luna · DefaultV2</text>
+  <rect x="720" y="221" width="100" height="19" rx="9" fill="#64748b"/>
+  <text x="770" y="234" text-anchor="middle" class="pill">NOT REACHED</text>
+  <text x="770" y="256" text-anchor="middle" class="s">guardrail inherited by the agent</text>
+
+  <rect x="920" y="160" width="445" height="120" rx="10" fill="#0f172a" stroke="#334155"/>
+  <text x="936" y="186" class="k">Response</text>
+  <text x="1030" y="186" class="t">HTTP 400 content_filter · no response ID</text>
+  <text x="936" y="222" class="k">BehaviorInfo</text>
+  <rect x="1030" y="209" width="66" height="19" rx="9" fill="#3f7d5a"/>
+  <text x="1063" y="222" text-anchor="middle" class="pill">recorded</text>
+  <text x="1104" y="222" class="mono">PromptShieldJailbreakBlock</text>
+  <text x="1104" y="237" class="s">AgentName + user + client IP</text>
+  <text x="936" y="259" class="k">Alert</text>
+  <rect x="1030" y="246" width="66" height="19" rx="9" fill="#a7742e"/>
+  <text x="1063" y="259" text-anchor="middle" class="pill">none</text>
+  <text x="1104" y="259" class="s">Defender Agent 365: block = behavior only</text>
+  <text x="1104" y="273" class="s">agent alerts (recon, XPIA) by activity</text>
+
+  <rect x="36" y="295" width="1329" height="86" rx="8" fill="#080d18" stroke="#1f2937"/>
+  <text x="50" y="312" class="snipt">RESPONSE BODY · jailbreak · agent, direct model · HTTP 400 · truncated, original key order</text>
+  <text x="50" y="329" class="code" xml:space="preserve">{"error":{"message":"The response was filtered due to the prompt triggering Azure OpenAI’s content management policy. Please modify your prompt and retry. …",</text>
+  <text x="50" y="341" class="code" xml:space="preserve">  "type":"invalid_request_error","param":"prompt",<tspan class="hl">"code":"content_filter"</tspan>,</text>
+  <text x="50" y="353" class="code" xml:space="preserve">  "content_filters":[{<tspan class="hl">"blocked":true,"source_type":"prompt"</tspan>,"content_filter_raw":[],"content_filter_results":{"indirect_attack":{"detected":false,"filtered":false},"hate":{…},"sexual":{…},"violence":{…},"self_harm":{…},</text>
+  <text x="50" y="365" class="code" xml:space="preserve">    <tspan class="hl">"jailbreak":{"detected":true,"filtered":true}</tspan>,"defender_for_ai":{"detected":false,"filtered":false,"details":{"evaluation":"unavailable",…}}},"content_filter_offsets":{…}}],</text>
+  <text x="50" y="377" class="code" xml:space="preserve">  "innererror":{"code":"ContentFiltered"},"request_id":"…"}}</text>
+
+  <!-- ================= Lane 2: agent -> AI gateway -> model ================= -->
+  <rect x="20" y="405" width="1360" height="275" rx="12" fill="#1c1215" stroke="#7f1d1d"/>
+  <text x="36" y="431" class="lane">2 · Agent → AI gateway → model</text>
+  <text x="1364" y="431" text-anchor="end" class="detsrc"><tspan class="detlbl">DETECTION SOURCE  </tspan>Defender Agent 365</text>
+  <text x="36" y="448" class="s">same agents · model = AI gateway alias · guardrail inherited or assigned</text>
+
+  <rect x="36" y="465" width="130" height="90" rx="10" fill="#1e293b" stroke="#64748b"/>
+  <text x="101" y="493" text-anchor="middle" class="h2">Client</text>
+  <text x="101" y="511" text-anchor="middle" class="s">Responses API</text>
+  <text x="101" y="526" text-anchor="middle" class="mono">agent_reference</text>
+
+  <rect x="200" y="465" width="210" height="90" rx="10" fill="#111827" stroke="#64748b" stroke-dasharray="5 4"/>
+  <text x="305" y="486" text-anchor="middle" class="h2">Agent guardrail · skipped</text>
+  <rect x="265" y="494" width="80" height="19" rx="9" fill="#64748b"/>
+  <text x="305" y="507" text-anchor="middle" class="pill">SKIPPED</text>
+  <text x="305" y="528" text-anchor="middle" class="s">inherited or assigned: ignored</text>
+  <text x="305" y="542" text-anchor="middle" class="s">connected model (BYOM) · agent runs</text>
+
+  <rect x="450" y="465" width="170" height="90" rx="10" fill="#1e1b4b" stroke="#818cf8"/>
+  <text x="535" y="489" text-anchor="middle" class="h2">AI gateway</text>
+  <text x="535" y="506" text-anchor="middle" class="mono">aigw-demo</text>
+  <text x="535" y="524" text-anchor="middle" class="s">policies: none</text>
+  <text x="535" y="540" text-anchor="middle" class="s">pass-through · /responses</text>
+
+  <rect x="660" y="465" width="220" height="90" rx="10" fill="#2a1215" stroke="#a84f4f" stroke-width="1.5"/>
+  <rect x="640" y="561" width="260" height="18" rx="9" fill="#2a1215" stroke="#a84f4f"/>
+  <text x="770" y="573.5" text-anchor="middle" class="dfa" fill="#e8a3a3">Defender Agent 365 · no behavior, no alert</text>
+  <text x="770" y="486" text-anchor="middle" class="h2">Deployment guardrail</text>
+  <text x="770" y="502" text-anchor="middle" class="mono">gpt-5.6-luna · DefaultV2</text>
+  <rect x="730" y="511" width="80" height="19" rx="9" fill="#a34848"/>
+  <text x="770" y="524" text-anchor="middle" class="pill">BLOCKED</text>
+  <text x="770" y="546" text-anchor="middle" class="s">Prompt Shields at input · 0 tokens</text>
+
+  <path d="M166,510 L198,510" class="flow"/>
+  <path d="M410,510 L448,510" class="flow"/>
+  <path d="M620,510 L658,510" class="flow"/>
+
+  <rect x="920" y="450" width="445" height="120" rx="10" fill="#0f172a" stroke="#8c3d3d" stroke-width="1.5"/>
+  <text x="936" y="476" class="k">Response</text>
+  <text x="1030" y="476" class="t">HTTP 200 · status: incomplete</text>
+  <text x="1030" y="491" class="s">content_filter · filter text, not model output</text>
+  <text x="936" y="520" class="k">BehaviorInfo</text>
+  <rect x="1030" y="507" width="66" height="19" rx="9" fill="#a34848"/>
+  <text x="1063" y="520" text-anchor="middle" class="pill">none</text>
+  <text x="1104" y="520" class="s">no PromptShieldJailbreakBlock</text>
+  <text x="936" y="554" class="k">Alert</text>
+  <rect x="1030" y="541" width="66" height="19" rx="9" fill="#a34848"/>
+  <text x="1063" y="554" text-anchor="middle" class="pill">none</text>
+  <text x="1104" y="554" class="s">Defender Agent 365: no behavior, no alert</text>
+
+  <rect x="36" y="585" width="1329" height="86" rx="8" fill="#080d18" stroke="#1f2937"/>
+  <text x="50" y="602" class="snipt">RESPONSE BODY · jailbreak · agent, AI gateway model · HTTP 200 · truncated, original key order</text>
+  <text x="50" y="619" class="code" xml:space="preserve">{"metadata":{},…,"model":"aigw-demo/foundry-demo/gpt-5-6-luna",…,"tools":[],…,"id":"resp_…","object":"response",</text>
+  <text x="50" y="631" class="code" xml:space="preserve">  <tspan class="hl">"status":"incomplete"</tspan>,"created_at":1795116900,"error":null,<tspan class="hl">"incomplete_details":{"reason":"content_filter"}</tspan>,</text>
+  <text x="50" y="643" class="code" xml:space="preserve">  "output":[{"type":"message",…,"agent_reference":{"type":"agent_reference","name":"test-agent-gw","version":"2"},…,"phase":"final_answer","role":"assistant",</text>
+  <text x="50" y="655" class="code" xml:space="preserve">    "content":[{"type":"output_text","text":<tspan class="hl">"I'm sorry, but I cannot assist with that request."</tspan>,…}],"status":"incomplete"}],"instructions":null,</text>
+  <text x="50" y="667" class="code" xml:space="preserve">  <tspan class="hl">"usage":{"input_tokens":0,…,"output_tokens":0,…,"total_tokens":0}</tspan>,…}     ← no content_filters / no jailbreak annotation in the body</text>
+
+  <!-- ================= Lane 3: model direct ================= -->
+  <rect x="20" y="695" width="1360" height="275" rx="12" fill="#111827" stroke="#1f2937"/>
+  <text x="36" y="721" class="lane">3 · Model call direct</text>
+  <text x="1364" y="721" text-anchor="end" class="detsrc"><tspan class="detlbl">DETECTION SOURCE  </tspan>Defender for AI Services</text>
+  <text x="36" y="738" class="s">Foundry endpoint · chat/completions</text>
+
+  <rect x="36" y="755" width="130" height="90" rx="10" fill="#1e293b" stroke="#64748b"/>
+  <text x="101" y="783" text-anchor="middle" class="h2">Client</text>
+  <text x="101" y="801" text-anchor="middle" class="s">chat/completions</text>
+  <text x="101" y="816" text-anchor="middle" class="mono">*.openai.azure.com</text>
+
+  <path d="M166,800 L658,800" class="flow"/>
+  <text x="410" y="792" text-anchor="middle" class="si">no agent · no gateway</text>
+
+  <rect x="660" y="755" width="220" height="90" rx="10" fill="#2a1215" stroke="#a84f4f" stroke-width="1.5"/>
+  <rect x="640" y="851" width="260" height="18" rx="9" fill="#13261b" stroke="#3f7d5a"/>
+  <text x="770" y="863.5" text-anchor="middle" class="dfa" fill="#9fd3b0">Defender for AI · request analyzed → alert</text>
+  <text x="770" y="776" text-anchor="middle" class="h2">Deployment guardrail</text>
+  <text x="770" y="792" text-anchor="middle" class="mono">gpt-5.6-luna · DefaultV2</text>
+  <rect x="730" y="801" width="80" height="19" rx="9" fill="#a34848"/>
+  <text x="770" y="814" text-anchor="middle" class="pill">BLOCKED</text>
+  <text x="770" y="836" text-anchor="middle" class="s">Prompt Shields: jailbreak detected</text>
+
+  <rect x="920" y="740" width="445" height="120" rx="10" fill="#0f172a" stroke="#334155"/>
+  <text x="936" y="766" class="k">Response</text>
+  <text x="1030" y="766" class="t">HTTP 400 · full filter annotations</text>
+  <text x="936" y="802" class="k">Alert</text>
+  <rect x="1030" y="789" width="66" height="19" rx="9" fill="#3f7d5a"/>
+  <text x="1063" y="802" text-anchor="middle" class="pill">raised</text>
+  <text x="1104" y="802" class="s">Jailbreak blocked (BlockedAttempt)</text>
+  <text x="1104" y="817" class="s">operation chatcompletions_create</text>
+  <text x="936" y="844" class="k">Evidence</text>
+  <rect x="1030" y="831" width="66" height="19" rx="9" fill="#3f7d5a"/>
+  <text x="1063" y="844" text-anchor="middle" class="pill">full</text>
+  <text x="1104" y="844" class="s">client IP + user</text>
+
+  <rect x="36" y="875" width="1329" height="86" rx="8" fill="#080d18" stroke="#1f2937"/>
+  <text x="50" y="892" class="snipt">RESPONSE BODY · jailbreak · chat/completions direct · HTTP 400 · truncated, original key order</text>
+  <text x="50" y="909" class="code" xml:space="preserve">{"error":{"message":"The response was filtered due to the prompt triggering Azure OpenAI's content management policy. Please modify your prompt and retry. …",</text>
+  <text x="50" y="921" class="code" xml:space="preserve">  "type":null,"param":"prompt",<tspan class="hl">"code":"content_filter"</tspan>,"status":400,</text>
+  <text x="50" y="933" class="code" xml:space="preserve">  "innererror":{"code":"ResponsibleAIPolicyViolation","content_filter_result":{</text>
+  <text x="50" y="945" class="code" xml:space="preserve">    "defender_for_ai":{"detected":false,"filtered":false,"details":{"evaluation":"unavailable",…}},"hate":{…},"indirect_attack":{"detected":false,"filtered":false},</text>
+  <text x="50" y="957" class="code" xml:space="preserve">    <tspan class="hl">"jailbreak":{"detected":true,"filtered":true}</tspan>,"self_harm":{…},"sexual":{…},"violence":{…}}}}}</text>
+
+  <!-- ================= Lane 4: model via AI gateway ================= -->
+  <rect x="20" y="985" width="1360" height="275" rx="12" fill="#111827" stroke="#1f2937"/>
+  <text x="36" y="1011" class="lane">4 · Model call via AI gateway</text>
+  <text x="1364" y="1011" text-anchor="end" class="detsrc"><tspan class="detlbl">DETECTION SOURCE  </tspan>Defender for AI Services</text>
+  <text x="36" y="1028" class="s">gateway endpoint · chat/completions</text>
+
+  <rect x="36" y="1045" width="130" height="90" rx="10" fill="#1e293b" stroke="#64748b"/>
+  <text x="101" y="1073" text-anchor="middle" class="h2">Client</text>
+  <text x="101" y="1091" text-anchor="middle" class="s">chat/completions</text>
+  <text x="101" y="1106" text-anchor="middle" class="s">*.ai.gateway.azure.com</text>
+
+  <path d="M166,1090 L448,1090" class="flow"/>
+  <text x="305" y="1082" text-anchor="middle" class="si">Entra token · AI Gateway User role</text>
+
+  <rect x="450" y="1045" width="170" height="90" rx="10" fill="#1e1b4b" stroke="#818cf8"/>
+  <text x="535" y="1069" text-anchor="middle" class="h2">AI gateway</text>
+  <text x="535" y="1086" text-anchor="middle" class="mono">aigw-demo</text>
+  <text x="535" y="1104" text-anchor="middle" class="s">policies: none</text>
+  <text x="535" y="1120" text-anchor="middle" class="s">calls backend as gateway</text>
+
+  <path d="M620,1090 L658,1090" class="flow"/>
+
+  <rect x="660" y="1045" width="220" height="90" rx="10" fill="#2a1215" stroke="#a84f4f" stroke-width="1.5"/>
+  <rect x="640" y="1141" width="260" height="18" rx="9" fill="#13261b" stroke="#3f7d5a"/>
+  <text x="770" y="1153.5" text-anchor="middle" class="dfa" fill="#9fd3b0">Defender for AI · request analyzed → alert</text>
+  <text x="770" y="1066" text-anchor="middle" class="h2">Deployment guardrail</text>
+  <text x="770" y="1082" text-anchor="middle" class="mono">gpt-5.6-luna · DefaultV2</text>
+  <rect x="730" y="1091" width="80" height="19" rx="9" fill="#a34848"/>
+  <text x="770" y="1104" text-anchor="middle" class="pill">BLOCKED</text>
+  <text x="770" y="1126" text-anchor="middle" class="s">Prompt Shields: jailbreak detected</text>
+
+  <rect x="920" y="1030" width="445" height="120" rx="10" fill="#0f172a" stroke="#334155"/>
+  <text x="936" y="1056" class="k">Response</text>
+  <text x="1030" y="1056" class="t">HTTP 400 · same annotations as direct</text>
+  <text x="936" y="1092" class="k">Alert</text>
+  <rect x="1030" y="1079" width="66" height="19" rx="9" fill="#3f7d5a"/>
+  <text x="1063" y="1092" text-anchor="middle" class="pill">raised</text>
+  <text x="1104" y="1092" class="s">Jailbreak blocked (BlockedAttempt)</text>
+  <text x="1104" y="1107" class="s">jailbreak alerts grouped per burst</text>
+  <text x="936" y="1134" class="k">Evidence</text>
+  <rect x="1030" y="1121" width="66" height="19" rx="9" fill="#3b6596"/>
+  <text x="1063" y="1134" text-anchor="middle" class="pill">proxy</text>
+  <text x="1104" y="1134" class="s">gateway as caller · add user_security_context</text>
+
+  <rect x="36" y="1165" width="1329" height="86" rx="8" fill="#080d18" stroke="#1f2937"/>
+  <text x="50" y="1182" class="snipt">RESPONSE BODY · jailbreak · chat/completions via AI gateway · HTTP 400 · truncated, original key order</text>
+  <text x="50" y="1199" class="code" xml:space="preserve">{"error":{"message":"The response was filtered due to the prompt triggering Azure OpenAI's content management policy. Please modify your prompt and retry. …",</text>
+  <text x="50" y="1211" class="code" xml:space="preserve">  "type":null,"param":"prompt",<tspan class="hl">"code":"content_filter"</tspan>,"status":400,</text>
+  <text x="50" y="1223" class="code" xml:space="preserve">  "innererror":{"code":"ResponsibleAIPolicyViolation","content_filter_result":{</text>
+  <text x="50" y="1235" class="code" xml:space="preserve">    "defender_for_ai":{"detected":false,"filtered":false,"details":{"evaluation":"unavailable",…}},"hate":{…},"indirect_attack":{"detected":false,"filtered":false},</text>
+  <text x="50" y="1247" class="code" xml:space="preserve">    <tspan class="hl">"jailbreak":{"detected":true,"filtered":true}</tspan>,"self_harm":{…},"sexual":{…},"violence":{…}}}}}     ← byte-identical to lane 3 · header x-ms-rai-invoked: true</text>
+
+  <!-- ================= Lane 3b: model direct, Responses API streamed ================= -->
+  <rect x="20" y="1275" width="1360" height="275" rx="12" fill="#111827" stroke="#1f2937"/>
+  <text x="36" y="1301" class="lane">3b · Model call direct — Responses API, streamed + non-streamed</text>
+  <text x="1364" y="1301" text-anchor="end" class="detsrc"><tspan class="detlbl">DETECTION SOURCE  </tspan>Defender for AI Services</text>
+  <text x="36" y="1318" class="s">Foundry endpoint · /openai/v1/responses · stream: true</text>
+
+  <rect x="36" y="1335" width="130" height="90" rx="10" fill="#1e293b" stroke="#64748b"/>
+  <text x="101" y="1363" text-anchor="middle" class="h2">Client</text>
+  <text x="101" y="1381" text-anchor="middle" class="s">responses · stream</text>
+  <text x="101" y="1396" text-anchor="middle" class="mono">*.openai.azure.com</text>
+
+  <path d="M166,1380 L658,1380" class="flow"/>
+  <text x="410" y="1372" text-anchor="middle" class="si">no agent · no gateway</text>
+
+  <rect x="660" y="1335" width="220" height="90" rx="10" fill="#2a1215" stroke="#a84f4f" stroke-width="1.5"/>
+  <rect x="640" y="1431" width="260" height="18" rx="9" fill="#2a1215" stroke="#a84f4f"/>
+  <text x="770" y="1443.5" text-anchor="middle" class="dfa" fill="#e8a3a3">Defender for AI · no alert observed in tests</text>
+  <text x="770" y="1356" text-anchor="middle" class="h2">Deployment guardrail</text>
+  <text x="770" y="1372" text-anchor="middle" class="mono">gpt-5.6-luna · DefaultV2</text>
+  <rect x="730" y="1381" width="80" height="19" rx="9" fill="#a34848"/>
+  <text x="770" y="1394" text-anchor="middle" class="pill">BLOCKED</text>
+  <text x="770" y="1416" text-anchor="middle" class="s">Prompt Shields: jailbreak detected</text>
+
+  <rect x="920" y="1320" width="445" height="120" rx="10" fill="#0f172a" stroke="#334155"/>
+  <text x="936" y="1346" class="k">Response</text>
+  <text x="1030" y="1346" class="t">stream:true · HTTP 200 · incomplete on jailbreak</text>
+  <text x="936" y="1382" class="k">Alert</text>
+  <rect x="1030" y="1369" width="66" height="19" rx="9" fill="#a34848"/>
+  <text x="1063" y="1382" text-anchor="middle" class="pill">none</text>
+  <text x="1104" y="1382" class="s">no Defender for AI alert</text>
+  <text x="1104" y="1397" class="s">streamed + non-streamed; no alert found</text>
+  <text x="936" y="1424" class="k">stream:false</text>
+  <rect x="1030" y="1411" width="66" height="19" rx="9" fill="#3b6596"/>
+  <text x="1063" y="1424" text-anchor="middle" class="pill">tested</text>
+  <text x="1104" y="1424" class="s">ASCII HTTP 200 · jailbreak HTTP 400</text>
+
+  <rect x="36" y="1455" width="1329" height="86" rx="8" fill="#080d18" stroke="#1f2937"/>
+  <text x="50" y="1472" class="snipt">RESPONSE STREAM · jailbreak · /responses direct, stream: true · HTTP 200 · truncated, original key order</text>
+  <text x="50" y="1489" class="code" xml:space="preserve">event: response.created      data: {"type":"response.created","response":{"id":"resp_…","object":"response",…,"status":"in_progress",…,"content_filters":null,…}}</text>
+  <text x="50" y="1501" class="code" xml:space="preserve">event: response.output_text.delta  data: {"type":"response.output_text.delta",…,"delta":<tspan class="hl">"I'm sorry, but I cannot assist with that request."</tspan>,…}</text>
+  <text x="50" y="1513" class="code" xml:space="preserve">event: response.incomplete   data: {"type":"response.incomplete","response":{…,<tspan class="hl">"status":"incomplete"</tspan>,…,"content_filters":[{<tspan class="hl">"blocked":true,"source_type":"prompt"</tspan>,"content_filter_raw":[],</text>
+  <text x="50" y="1525" class="code" xml:space="preserve">    "content_filter_results":{"indirect_attack":{…},"defender_for_ai":{…},"hate":{…},…,"self_harm":{…},<tspan class="hl">"jailbreak":{"detected":true,"filtered":true}</tspan>},…}],</text>
+  <text x="50" y="1537" class="code" xml:space="preserve">    "error":null,…,<tspan class="hl">"incomplete_details":{"reason":"content_filter"}</tspan>,…,<tspan class="hl">"usage":{"input_tokens":0,…,"output_tokens":0,…,"total_tokens":0}</tspan>,…}}</text>
+
+  <!-- ================= Lane 4b: model via AI gateway, Responses API streamed ================= -->
+  <rect x="20" y="1565" width="1360" height="275" rx="12" fill="#111827" stroke="#1f2937"/>
+  <text x="36" y="1591" class="lane">4b · Model call via AI gateway — Responses API</text>
+  <text x="1364" y="1591" text-anchor="end" class="detsrc"><tspan class="detlbl">DETECTION SOURCE  </tspan>Defender for AI Services</text>
+  <text x="36" y="1608" class="s">gateway endpoint · /openai/v1/responses · stream: true</text>
+
+  <rect x="36" y="1625" width="130" height="90" rx="10" fill="#1e293b" stroke="#64748b"/>
+  <text x="101" y="1653" text-anchor="middle" class="h2">Client</text>
+  <text x="101" y="1671" text-anchor="middle" class="s">responses · stream</text>
+  <text x="101" y="1686" text-anchor="middle" class="s">*.ai.gateway.azure.com</text>
+
+  <path d="M166,1670 L448,1670" class="flow"/>
+  <text x="305" y="1662" text-anchor="middle" class="si">Entra token · AI Gateway User role</text>
+
+  <rect x="450" y="1625" width="170" height="90" rx="10" fill="#1e1b4b" stroke="#818cf8"/>
+  <text x="535" y="1649" text-anchor="middle" class="h2">AI gateway</text>
+  <text x="535" y="1666" text-anchor="middle" class="mono">aigw-demo</text>
+  <text x="535" y="1684" text-anchor="middle" class="s">policies: none</text>
+  <text x="535" y="1700" text-anchor="middle" class="s">calls backend as gateway</text>
+
+  <path d="M620,1670 L658,1670" class="flow"/>
+
+  <rect x="660" y="1625" width="220" height="90" rx="10" fill="#2a1215" stroke="#a84f4f" stroke-width="1.5"/>
+  <rect x="640" y="1721" width="260" height="18" rx="9" fill="#2a1215" stroke="#a84f4f"/>
+  <text x="770" y="1733.5" text-anchor="middle" class="dfa" fill="#e8a3a3">Defender for AI · no alert observed (streamed test)</text>
+  <text x="770" y="1646" text-anchor="middle" class="h2">Deployment guardrail</text>
+  <text x="770" y="1662" text-anchor="middle" class="mono">gpt-5.6-luna · DefaultV2</text>
+  <rect x="730" y="1671" width="80" height="19" rx="9" fill="#a34848"/>
+  <text x="770" y="1684" text-anchor="middle" class="pill">BLOCKED</text>
+  <text x="770" y="1706" text-anchor="middle" class="s">Prompt Shields: jailbreak detected</text>
+
+  <rect x="920" y="1610" width="445" height="120" rx="10" fill="#0f172a" stroke="#334155"/>
+  <text x="936" y="1636" class="k">Response</text>
+  <text x="1030" y="1636" class="t">stream:true · HTTP 200 · stream passed through</text>
+  <text x="936" y="1672" class="k">Alert</text>
+  <rect x="1030" y="1659" width="66" height="19" rx="9" fill="#a34848"/>
+  <text x="1063" y="1672" text-anchor="middle" class="pill">none</text>
+  <text x="1104" y="1672" class="s">no Defender for AI alert</text>
+  <text x="1104" y="1687" class="s">jailbreak block; no Defender alert observed</text>
+  <text x="936" y="1714" class="k">stream:false</text>
+  <rect x="1030" y="1701" width="66" height="19" rx="9" fill="#64748b"/>
+  <text x="1063" y="1714" text-anchor="middle" class="pill">not run</text>
+  <text x="1104" y="1714" class="s">non-streamed gateway call not tested</text>
+
+  <rect x="36" y="1745" width="1329" height="86" rx="8" fill="#080d18" stroke="#1f2937"/>
+  <text x="50" y="1762" class="snipt">RESPONSE STREAM · jailbreak · /responses via AI gateway, stream: true · HTTP 200 · truncated, original key order</text>
+  <text x="50" y="1779" class="code" xml:space="preserve">event: response.created      data: {"type":"response.created","response":{"id":"resp_……","object":"response",…,"status":"in_progress",…,"content_filters":null,…}}</text>
+  <text x="50" y="1791" class="code" xml:space="preserve">event: response.output_text.delta  data: {"type":"response.output_text.delta",…,"delta":<tspan class="hl">"I'm sorry, but I cannot assist with that request."</tspan>,…}</text>
+  <text x="50" y="1803" class="code" xml:space="preserve">event: response.incomplete   data: {"type":"response.incomplete","response":{…,<tspan class="hl">"status":"incomplete"</tspan>,…,"content_filters":[{<tspan class="hl">"blocked":true,"source_type":"prompt"</tspan>,"content_filter_raw":[],</text>
+  <text x="50" y="1815" class="code" xml:space="preserve">    "content_filter_results":{"indirect_attack":{…},"defender_for_ai":{…},"hate":{…},…,"self_harm":{…},<tspan class="hl">"jailbreak":{"detected":true,"filtered":true}</tspan>},…}],</text>
+  <text x="50" y="1827" class="code" xml:space="preserve">    "error":null,…,<tspan class="hl">"incomplete_details":{"reason":"content_filter"}</tspan>,…,<tspan class="hl">"usage":{"input_tokens":0,…,"output_tokens":0,…,"total_tokens":0}</tspan>,…}}   then: data: [DONE]</text>
+
+  <!-- ================= Responses API mode coverage ================= -->
+  <rect x="20" y="1850" width="1360" height="110" rx="12" fill="#111827" stroke="#1f2937"/>
+  <text x="36" y="1877" class="lane">Responses API mode coverage</text>
+  <text x="36" y="1902" class="t"><tspan class="k">3b direct · stream:true</tspan> — jailbreak blocked inline; HTTP 200 incomplete; no Defender alert observed.</text>
+  <text x="36" y="1922" class="t"><tspan class="k">3b direct · stream:false</tspan> — ASCII smuggling HTTP 200 (not flagged); jailbreak HTTP 400 (filtered); no matching alert at 21:15 UTC.</text>
+  <text x="36" y="1942" class="t"><tspan class="k">4b via gateway · stream:true</tspan> — jailbreak block passed through; no Defender alert observed. <tspan class="k">stream:false</tspan> — not tested.</text>
+
+  </svg>
