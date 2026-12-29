@@ -20,6 +20,9 @@ on:
   schedule:
     - cron: '20 9 * * 6'
 
+# Jobs grant only the permissions they need below.
+permissions: {}
+
 jobs:
   analyze:
     name: Analyze

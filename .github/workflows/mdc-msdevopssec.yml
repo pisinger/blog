@@ -5,6 +5,9 @@ on:
   schedule:
     - cron: '30 9 * * 0'
 
+# Jobs grant only the permissions they need below.
+permissions: {}
+
 env:
   #eslint_targets: '**/*.js'
   eslint_targets: 'react/**/*.js[x]'

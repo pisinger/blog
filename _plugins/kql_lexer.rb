@@ -56,8 +56,10 @@ module Rouge
         rule %r/\s+/, Text
         rule %r{//.*?$}, Comment::Single
         rule %r{/\*.*?\*/}m, Comment::Multiline
-        rule %r/@?"(?:\\.|""|[^"])*"/, Str::Double
-        rule %r/@?'(?:\\.|''|[^'])*'/, Str::Single
+        # Exclude backslashes from the plain-character branches so escaped
+        # characters have only one possible match path.
+        rule %r/@?"(?:\\.|""|[^"\\])*"/, Str::Double
+        rule %r/@?'(?:\\.|''|[^'\\])*'/, Str::Single
         rule %r/\b(?:true|false|null)\b/i, Keyword::Constant
         # Keep ISO-8601 Kusto datetime literals together. Without this, Rouge
         # splits date/time punctuation and can mark digits as Error tokens.
