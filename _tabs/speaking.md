@@ -7,19 +7,22 @@ Microsoft security · AI workload protection · agentic SOC
 
 I share practical security lessons through talks, demos, and workshops.
 
-<p class="speaking-profile"><a class="btn btn-primary" href="https://sessionize.com/pit-singert/" target="_blank" rel="noopener noreferrer"><i class="fas fa-user-tie" aria-hidden="true"></i> Sessionize speaker profile</a></p>
+<div class="speaking-profile">
+  <a class="btn btn-primary" href="https://sessionize.com/pit-singert/" target="_blank" rel="noopener noreferrer"><i class="fas fa-user-tie" aria-hidden="true"></i> Sessionize profile</a>
+  <a class="btn btn-outline-primary" href="https://speakers.run.events/pit-singert" target="_blank" rel="noopener noreferrer"><i class="fas fa-microphone-lines" aria-hidden="true"></i> run.events profile</a>
+</div>
 
 ## Upcoming
 
-<ol class="speaking-timeline" aria-label="Upcoming speaking sessions, in date order">
+<ol class="speaking-timeline" aria-label="Upcoming speaking sessions, newest date first">
   <li class="speaking-item">
-    <time class="timeline-date" datetime="2027-02-04"><span>FEB</span>04<small>2027</small></time>
+    <time class="timeline-date" datetime="2027-05-31"><span>MAY–JUN</span>31<small>2027</small></time>
     <span class="timeline-track" aria-hidden="true"><i class="timeline-dot"></i></span>
     <article class="timeline-card">
-      <div class="timeline-kicker">Cloud Tech Tallinn <span>· Tallinn, Estonia</span></div>
-      <h3>Blank screen, blue tears: Sentinel after the Azure portal</h3>
+      <div class="timeline-kicker">European Collaboration Summit 2027 <span>· Düsseldorf, Germany · 31 May–2 June</span></div>
+      <h3>Beyond Static Playbooks: Building an Agentic SOC with Microsoft Foundry</h3>
       <p>With Andreas Rogge</p>
-      <a href="https://cloudtechtallinn.com/sessions/" target="_blank" rel="noopener noreferrer">Session listing <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+      <a href="https://ecs.events/en/sessions" target="_blank" rel="noopener noreferrer">ECS session catalogue <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
     </article>
   </li>
   <li class="speaking-item">
@@ -33,28 +36,28 @@ I share practical security lessons through talks, demos, and workshops.
     </article>
   </li>
   <li class="speaking-item">
-    <time class="timeline-date" datetime="2027-05-31"><span>MAY–JUN</span>31<small>2027</small></time>
+    <time class="timeline-date" datetime="2027-02-04"><span>FEB</span>04<small>2027</small></time>
     <span class="timeline-track" aria-hidden="true"><i class="timeline-dot"></i></span>
     <article class="timeline-card">
-      <div class="timeline-kicker">European Collaboration Summit 2027 <span>· Düsseldorf, Germany · 31 May–2 June</span></div>
-      <h3>Beyond Static Playbooks: Building an Agentic SOC with Microsoft Foundry</h3>
+      <div class="timeline-kicker">Cloud Tech Tallinn <span>· Tallinn, Estonia</span></div>
+      <h3>Blank screen, blue tears: Sentinel after the Azure portal</h3>
       <p>With Andreas Rogge</p>
-      <a href="https://ecs.events/en/sessions" target="_blank" rel="noopener noreferrer">ECS session catalogue <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+      <a href="https://cloudtechtallinn.com/sessions/" target="_blank" rel="noopener noreferrer">Session listing <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
     </article>
   </li>
 </ol>
 
 <div class="timeline-now"><span>NOW</span><span>Past sessions</span><time datetime="2026-12-30">30 Dec 2026</time></div>
 
-<ol class="speaking-timeline past-timeline" aria-label="Previous speaking sessions, in date order">
+<ol class="speaking-timeline past-timeline" aria-label="Previous speaking sessions, newest date first">
   <li class="speaking-item">
-    <time class="timeline-date" datetime="2026-09"><span>SEP</span>2026</time>
+    <time class="timeline-date" datetime="2026-11-03"><span>NOV</span>03<small>2026</small></time>
     <span class="timeline-track past-track" aria-hidden="true"><i class="timeline-dot"></i></span>
     <article class="timeline-card">
-      <div class="timeline-kicker">Workplace Ninja Summit <span>· Baden, Switzerland</span></div>
-      <h3>AI Security with Defender for Cloud: Protecting AI Workloads End-to-End</h3>
-      <p>With Dominik Hoefling</p>
-      <a href="https://wpninjas.ch" target="_blank" rel="noopener noreferrer">Workplace Ninja <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+      <div class="timeline-kicker">water lab live <span>· Düsseldorf, Germany</span></div>
+      <h3>Agent 365 practical demo</h3>
+      <p>With Andreas Rogge. The event announcement lists the demo; no detailed public session page was available.</p>
+      <a href="https://de.linkedin.com/posts/andreas-rogge-58a722180_waterlab-zerotrust-aisecurity-activity-7513163659095887872-Nkmn" target="_blank" rel="noopener noreferrer">Event announcement <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
     </article>
   </li>
   <li class="speaking-item">
@@ -68,19 +71,19 @@ I share practical security lessons through talks, demos, and workshops.
     </article>
   </li>
   <li class="speaking-item">
-    <time class="timeline-date" datetime="2026-11-03"><span>NOV</span>03<small>2026</small></time>
+    <time class="timeline-date" datetime="2026-09"><span>SEP</span>2026</time>
     <span class="timeline-track past-track" aria-hidden="true"><i class="timeline-dot"></i></span>
     <article class="timeline-card">
-      <div class="timeline-kicker">water lab live <span>· Düsseldorf, Germany</span></div>
-      <h3>Agent 365 practical demo</h3>
-      <p>With Andreas Rogge. The event announcement lists the demo; no detailed public session page was available.</p>
-      <a href="https://de.linkedin.com/posts/andreas-rogge-58a722180_waterlab-zerotrust-aisecurity-activity-7513163659095887872-Nkmn" target="_blank" rel="noopener noreferrer">Event announcement <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+      <div class="timeline-kicker">Workplace Ninja Summit <span>· Baden, Switzerland</span></div>
+      <h3>AI Security with Defender for Cloud: Protecting AI Workloads End-to-End</h3>
+      <p>With Dominik Hoefling</p>
+      <a href="https://wpninjas.ch" target="_blank" rel="noopener noreferrer">Workplace Ninja <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
     </article>
   </li>
 </ol>
 
 <style>
-  .speaking-profile { margin: 1.15rem 0 2.4rem; }
+  .speaking-profile { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.15rem 0 2.4rem; }
   .speaking-profile .btn { min-height: 42px; padding: .6rem .95rem; font-weight: 700; }
   .speaking-timeline { list-style: none; margin: 1.25rem 0 1.75rem; padding: 0; }
   .speaking-item { display: grid; grid-template-columns: 4.5rem 1.4rem minmax(0, 1fr); column-gap: .85rem; align-items: stretch; margin: 0 0 1rem; }
