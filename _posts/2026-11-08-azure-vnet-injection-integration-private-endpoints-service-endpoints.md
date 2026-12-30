@@ -11,12 +11,12 @@ When customers ask me how to make an agentic workload "private," I start by sket
 
 The useful mental model is simple:
 
-![Azure VNet integration, injection, private endpoint, and service endpoint traffic paths](/img/posts/azure-vnet-injection-integration-private-endpoints-service-endpoints/network-paths.svg)
+![Azure VNet integration, injection, private endpoint, and service endpoint traffic paths](/assets/img/posts/azure-vnet-injection-integration-private-endpoints-service-endpoints/network-paths.svg)
 *Integration and injection connect workloads with a VNet; private endpoints and service endpoints connect the VNet to services in different ways.*
 
 The endpoint types are easy to mix up because both connect a VNet to an Azure service. This comparison shows what changes on the path: a private endpoint gives the target a private IP in your VNet, while a service endpoint keeps the service's public address and lets it authorize the source subnet.
 
-![Private endpoint and service endpoint network paths compared](/img/posts/azure-vnet-injection-integration-private-endpoints-service-endpoints/endpoint-types.svg)
+![Private endpoint and service endpoint network paths compared](/assets/img/posts/azure-vnet-injection-integration-private-endpoints-service-endpoints/endpoint-types.svg)
 *Private endpoints use a private IP and private DNS; service endpoints use the public service endpoint with subnet-based authorization.*
 
 - **VNet integration** gives a supported workload a path into a VNet, usually for outbound access to private resources.
@@ -158,7 +158,7 @@ Enabling a service endpoint makes Azure add **system routes** to that subnet's r
 
 This can improve the path for supported PaaS traffic in a forced-tunnel design: the matching service-prefix route is more specific than the default route to the hub firewall, so Azure sends that traffic directly over the backbone. It reduces the extra firewall hop, but also means that flow bypasses firewall inspection and logging.
 
-![Service endpoint system route bypassing forced-tunnel egress to a hub firewall](/img/posts/azure-vnet-injection-integration-private-endpoints-service-endpoints/service-endpoint-egress-bypass.svg)
+![Service endpoint system route bypassing forced-tunnel egress to a hub firewall](/assets/img/posts/azure-vnet-injection-integration-private-endpoints-service-endpoints/service-endpoint-egress-bypass.svg)
 *Supported service traffic follows the more-specific service endpoint route; other traffic continues to the hub firewall.*
 
 These routes are more specific than the `0.0.0.0/0` a secured hub pushes to its spokes, so longest-prefix match wins. SQL traffic goes straight over the backbone and **skips the hub firewall**. The service sees the VNet's private IP as the source, and its network rules decide whether the subnet is allowed.

@@ -44,7 +44,7 @@ Konnectivity became the default method for control plane to node communication i
 - This long-lived, multiplexed connection allows the API server to reach nodes (exec, logs, metrics, etc.) without inbound access.
 - Requests are routed through the server to the agent, which then forwards them to the kubelet API (typically on tcp:10250).
 
-![img-description](/img/posts/konnectivity-evolution-from-tunnels-to-vnet-integration/aks-konnectivity-architecture.jpg)
+![img-description](/assets/img/posts/konnectivity-evolution-from-tunnels-to-vnet-integration/aks-konnectivity-architecture.jpg)
 
 💡For more information, check out <https://learn.microsoft.com/en-us/troubleshoot/azure/azure-kubernetes/connectivity/tunnel-connectivity-issues>
 

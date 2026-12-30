@@ -23,7 +23,7 @@ That spread is manageable if the goal is to hunt across the products that contro
 
 The same workload-first extraction pattern appears in this [practitioner write-up on auditing Defender XDR activities](https://kqlquery.com/posts/audit-defender-xdr/). I use the operation inventory in my query set for the same practical reason: confirm what your tenant emits before building an alert around it.
 
-![Defender Admin Hunting - Where to Spot Changes](/img/posts/defender-admin-audit-hunting-advanced-hunting/defender-admin-hunting-where-to-spot-changes.svg)
+![Defender Admin Hunting - Where to Spot Changes](/assets/img/posts/defender-admin-audit-hunting-advanced-hunting/defender-admin-hunting-where-to-spot-changes.svg)
 
 ## 🧭 Start with the event shape, not an admin flag
 

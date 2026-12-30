@@ -63,11 +63,11 @@ For image gating, enable these Defender for Containers capabilities:
 - `Registry Access` for the registry
 - `Security Findings` so vulnerability assessment artifacts are available
 
-![img-description](/img/posts/defender-containers-blocking-kubernetes-misconfigurations-vap/mdc-gated-deployment-plan-enablement.png)
+![img-description](/assets/img/posts/defender-containers-blocking-kubernetes-misconfigurations-vap/mdc-gated-deployment-plan-enablement.png)
 
 After the prerequisites are met, Defender creates a default audit rule for high or critical vulnerabilities. The rule is configured under `Vulnerability assessment`. Select "Add rule", choose `Audit` or `Deny`, define the cloud and resource scope, add vulnerability conditions, and optionally configure missing-artifact behaviour, CVE exemptions and resource exemptions.
 
-![img-description](/img/posts/defender-for-containers-gated-deployment-blocking-vulnerable-images/policy-gated-deploy-1.png)
+![img-description](/assets/img/posts/defender-for-containers-gated-deployment-blocking-vulnerable-images/policy-gated-deploy-1.png)
 
 For AKS configured through the managed cluster API, the gated deployment agent also needs read access to the ACRs used by the cluster as described at <https://learn.microsoft.com/en-us/azure/defender-for-cloud/gated-deployment-infrastructure-as-code>. The federated subject for the Defender admission controller is:
 
@@ -320,7 +320,7 @@ There is an uncomfortable reality here: a static rule such as `block every high 
 
 This is why gated deployment supports both resource scoping and exemptions. A rule can be limited to a cluster, namespace or other resource scope, while a narrowly defined exemption can allow a specific vulnerability or resource to proceed. Time-bound exemptions are particularly useful for emergency releases: they make the exception visible and give it an expiry instead of turning a temporary workaround into a permanent hole.
 
-![img-description](/img/posts/defender-for-containers-gated-deployment-blocking-vulnerable-images/policy-gated-deploy-2.png)
+![img-description](/assets/img/posts/defender-for-containers-gated-deployment-blocking-vulnerable-images/policy-gated-deploy-2.png)
 
 The same trade-off exists in CI/CD image gates. Pipeline enforcement happens earliest and is the right place for the bulk of the work, but it only covers images that go through the pipeline. Admission control adds a second, independent enforcement point at the cluster boundary — and its distinct value is catching what the pipeline never saw: manual applies, upstream Helm images, operator-injected sidecars. It does not cover already-running workloads, and it can only decide on images that already carry a vulnerability assessment, so the fail-open vs fail-closed choice for unscanned images is itself a security decision.
 
@@ -360,7 +360,7 @@ Verifier rule name: ps-block-medium-to-critical-images-in-specific-ns
 
 Defender surfaces admission activity in the portal under `Environment → Security Rules → Admission Monitoring`.
 
-![img-description](/img/posts/defender-for-containers-gated-deployment-blocking-vulnerable-images/policy-gate-monitoring.png)
+![img-description](/assets/img/posts/defender-for-containers-gated-deployment-blocking-vulnerable-images/policy-gate-monitoring.png)
 
 Additionally you can also query it directly via Defender Advanced Hunting and the `CloudPolicyEnforcementEvents` and `CloudAuditEvents` tables. 
 

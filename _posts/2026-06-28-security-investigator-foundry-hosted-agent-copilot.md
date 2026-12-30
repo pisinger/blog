@@ -77,7 +77,7 @@ async with await client.create_session(
 
 `enable_skills=True` enables skills, and `enable_config_discovery=True` discovers `.github/skills/` relative to the configured working directory. `.github/copilot-instructions.md` is loaded as additive Copilot instructions, so the SDK's built-in agent behavior remains intact.
 
-![The default tools the GitHub Copilot SDK exposes to the agent out of the box](/img/posts/security-investigator-foundry-hosted-agent-copilot/github-default-tools-available.png)
+![The default tools the GitHub Copilot SDK exposes to the agent out of the box](/assets/img/posts/security-investigator-foundry-hosted-agent-copilot/github-default-tools-available.png)
 _The GitHub Copilot SDK brings its own built-in tools; the Sentinel data access is layered on top through the Foundry toolbox._
 
 The response handler is only an adapter. It forwards Copilot text deltas as Responses `output_text.delta` events and completes the normal `created → in_progress → completed` lifecycle. The business logic remains in the Copilot instructions, skills, model, and tools.
@@ -111,7 +111,7 @@ Promoting `x` to the toolbox `default_version` is the exception, not the rule:
 azd ai toolbox publish <toolbox-name> <version>   # moves default_version
 ```
 
-![Promoting a specific toolbox version to the default in the Foundry portal](/img/posts/security-investigator-foundry-hosted-agent-copilot/toolbox-set-specific-version-to-default.png)
+![Promoting a specific toolbox version to the default in the Foundry portal](/assets/img/posts/security-investigator-foundry-hosted-agent-copilot/toolbox-set-specific-version-to-default.png)
 _Setting a specific toolbox version as the default - the `:latest`-style move that shifts every versionless consumer at once._
 
 It earns its place only when you genuinely *want* a tier of agents to track tool changes centrally without touching each deployment - every versionless consumer moves on promotion, and rollback is re-promoting the previous version. That's useful for non-production or an opt-in "auto-tracking" fleet. Just make the choice knowingly: it's the same trade-off as running `:latest`, where one promotion shifts everything at once.
@@ -149,7 +149,7 @@ The original security-investigator project can use a broad set of MCP servers an
 
 I slightly modified `.github/copilot-instructions.md` for that environment. Every session enumerates the toolbox tools first. Sentinel Data Exploration is the baseline; Defender/Sentinel Triage capabilities are treated as optional. If a skill expects a Triage or Advanced Hunting tool that is not available, the agent must not stop the investigation. It instead translates the investigative question into Data Lake KQL, discovers the relevant table and schema, runs the query through `query_lake`, and reports any remaining telemetry gap as degraded enrichment rather than a failed investigation.
 
-![The tools the agent discovers from the Foundry toolbox at the start of a session](/img/posts/security-investigator-foundry-hosted-agent-copilot/toolbox-discovered-tools.png)
+![The tools the agent discovers from the Foundry toolbox at the start of a session](/assets/img/posts/security-investigator-foundry-hosted-agent-copilot/toolbox-discovered-tools.png)
 _What the agent enumerates first: the Sentinel data-exploration tools surfaced by the connected toolbox._
 
 Concretely, the hosted instructions disable every channel that needs its own credentials and route it to a Sentinel/Defender table instead:
@@ -187,7 +187,7 @@ So after the first deployment, attach Sentinel by hand in the Foundry UI:
 3. Configure access to the intended Sentinel workspace.
 4. Create a new toolbox version and roll your agent onto it - pin its version-specific endpoint (see [above](#-keep-the-agent-stable---change-its-tools-independently)), or promote it to `default_version` if this is a tier you've deliberately chosen to auto-track.
 
-![Adding the Microsoft Sentinel Data exploration MCP collection to the toolbox in the Foundry portal](/img/posts/security-investigator-foundry-hosted-agent-copilot/toolbox-manually-add-sentinel-mcp.png)
+![Adding the Microsoft Sentinel Data exploration MCP collection to the toolbox in the Foundry portal](/assets/img/posts/security-investigator-foundry-hosted-agent-copilot/toolbox-manually-add-sentinel-mcp.png)
 _Attaching the Sentinel Data exploration collection to the toolbox in the Foundry UI - the one step `deploy.sh` leaves to you._
 
 Microsoft's [Foundry integration guide](https://learn.microsoft.com/azure/sentinel/datalake/sentinel-mcp-use-tool-azure-ai-foundry) documents the current preview UI flow for adding Sentinel MCP collections.
@@ -286,7 +286,7 @@ azd ai agent invoke "Run a threat pulse for the last 7 days"
 azd ai agent monitor
 ```
 
-![The deployed hosted agent running an investigation from the Foundry portal](/img/posts/security-investigator-foundry-hosted-agent-copilot/foundry-hosted-agent-run-example.png)
+![The deployed hosted agent running an investigation from the Foundry portal](/assets/img/posts/security-investigator-foundry-hosted-agent-copilot/foundry-hosted-agent-run-example.png)
 _The hosted agent responding to an invocation - the same skills that run locally with `copilot`, now behind a managed Foundry endpoint._
 
 ## 📦 One source of truth - skills, queries, and config synced from the repo root

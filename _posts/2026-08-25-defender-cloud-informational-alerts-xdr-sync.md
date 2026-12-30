@@ -31,13 +31,13 @@ This creates an awkward asymmetry in my opinion. The data still exists in Defend
 
 Below is a sample of Defender for Cloud informational alerts which by default are not sent to Microsoft Defender XDR:
 
-![img-description](/img/posts/defender-cloud-informational-alerts-xdr-sync/defender-cloud-info-alerts.png)
+![img-description](/assets/img/posts/defender-cloud-informational-alerts-xdr-sync/defender-cloud-info-alerts.png)
 
 ## 🧩 The workaround - Sentinel as the vehicle
 
 The whole pattern fits in one picture. On the left, the native routes that already work. On the right, the route I had to build:
 
-![Defender for Cloud informational alerts routed through Microsoft Sentinel into Defender XDR](/img/posts/defender-cloud-informational-alerts-xdr-sync/linkedin-mdc-info-alerts-xdr.png)
+![Defender for Cloud informational alerts routed through Microsoft Sentinel into Defender XDR](/assets/img/posts/defender-cloud-informational-alerts-xdr-sync/linkedin-mdc-info-alerts-xdr.png)
 
 Two native paths can carry Defender for Cloud alerts into the Defender portal, and in practice you often have both: the native Defender for Cloud integration in XDR, and the Defender for Cloud data connector in Sentinel - which is usually already enabled if you arrived here from Sentinel. Either way, neither of them carries the Informational tier. That is not a connector you configured wrongly; it is the documented product behaviour.
 
@@ -68,7 +68,7 @@ Microsoft documents the exported Log Analytics tables and the Continuous Export 
 
 The last link is useful when building entity mappings and custom details. Continuous Export writes the alerts into `SecurityAlert`; it does not turn them into Sentinel incidents on its own.
 
-![img-description](/img/posts/defender-cloud-informational-alerts-xdr-sync/defender-cloud-export-settings.png)
+![img-description](/assets/img/posts/defender-cloud-informational-alerts-xdr-sync/defender-cloud-export-settings.png)
 
 ## 🗺️ Looking up alerts in Azure Resource Graph
 
@@ -199,7 +199,7 @@ That split is intentional. If Continuous Export is configured for Low, Medium an
 
 When having everything in place you will then see those alerts synced into Defender XDR, which is the goal of this workaround. The informational alerts are now available for correlation and enrichment in the unified SOC, instead of being dropped before they reach the XDR portal.
 
-![img-description](/img/posts/defender-cloud-informational-alerts-xdr-sync/defender-cloud-info-alerts-in-xdr.png)
+![img-description](/assets/img/posts/defender-cloud-informational-alerts-xdr-sync/defender-cloud-info-alerts-in-xdr.png)
 
 To check for proper working Analytics Rule, check Sentinel Health:
 
@@ -223,7 +223,7 @@ Assigning it at management-group scope and creating a remediation task is the pr
 > By default, the built-in policy does not include Informational as alert severity option. To change this behavior you have to duplicate and customize the policy. Otherwise, the exported alerts will be identical to what the native XDR integration already provides, and this workaround will not deliver any new signals.
 {: .prompt-warning}
 
-![img-description](/img/posts/defender-cloud-informational-alerts-xdr-sync/defender-cloud-export-info-alerts-custom-policy.png)
+![img-description](/assets/img/posts/defender-cloud-informational-alerts-xdr-sync/defender-cloud-export-info-alerts-custom-policy.png)
 
 ## 🔍 When the portal stops showing the setting
 

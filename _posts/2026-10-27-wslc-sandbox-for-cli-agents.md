@@ -34,7 +34,7 @@ The agent has two outbound paths, each with a different job:
 1. **Tool and web traffic** uses the HTTP(S) proxy environment variables and reaches Squid. Squid permits configured destinations, normally over HTTPS on port 443.
 2. **Ollama model traffic** goes to the API proxy on the internal network. The API proxy attaches the real key and makes the HTTPS request to Ollama.
 
-![Diagram showing tool traffic routed through Squid, model traffic through the key-holding API proxy, and direct egress blocked](/img/posts/wslc-sandbox-for-cli-agents/credential-boundary.svg)
+![Diagram showing tool traffic routed through Squid, model traffic through the key-holding API proxy, and direct egress blocked](/assets/img/posts/wslc-sandbox-for-cli-agents/credential-boundary.svg)
 
 That second route is deliberately separate. Squid is a destination filter; it does not need the model credential. The API proxy is a credential boundary; it does not act as a general-purpose web proxy. Keeping the responsibilities apart makes it easier to reason about what each component can see and what happens when a setting changes.
 
@@ -116,7 +116,7 @@ For an existing repository, pass its path as `-Workspace`. Use `-WorkspaceReadOn
 
 ## 🧭 What this pattern does and does not claim
 
-![Diagram summarizing the controls this design provides and the trust assumptions and limits that remain](/img/posts/wslc-sandbox-for-cli-agents/boundary-and-limits.svg)
+![Diagram summarizing the controls this design provides and the trust assumptions and limits that remain](/assets/img/posts/wslc-sandbox-for-cli-agents/boundary-and-limits.svg)
 
 This is a local, single-user containment pattern for experimenting with OpenCode, GitHub Copilot CLI, or another containerized workload. It is not a hostile multi-tenant boundary. The Windows user, host, WSLc runtime, container images, and sidecars remain trusted; someone with the same user's WSLc access can inspect and reconfigure the session.
 
