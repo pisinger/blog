@@ -25,7 +25,7 @@ There is no single agent activity table. This map covers the tables I queried in
 > **Reading "no agent rows":** The table was present or queried but returned no agent-related rows in that test. It does not mean the table is empty everywhere or that the activity cannot be recorded elsewhere.
 {: .prompt-info}
 
-![Map of the tables used to hunt Microsoft Entra agent activity](/assets/img/posts/microsoft-entra-agent-activity-hunting-via-defender/defender-agent-hunting-where-to-look.svg)
+![Map of the tables used to hunt Microsoft Entra agent activity]({{ '/assets/img/posts/microsoft-entra-agent-activity-hunting-via-defender/defender-agent-hunting-where-to-look.svg' | relative_url }})
 
 | Table | Source | What it can show | Test and access notes |
 |---|---|---|---|
@@ -161,7 +161,7 @@ In this example, the calls are mostly reads of service principals, with some dir
 
 ## 🤖 Agents that never sign in
 
-The sign-in inventory above has a blind spot. Every Foundry agent and most Copilot Studio agents ran tools and model calls under an Entra agent ID that never requested a token of its own. They appear only in the Agent 365 runtime events in `CloudAppEvents`, and their outbound calls go through the Foundry project managed identity instead. That is the `project-managed-identity` option I described in [the Agent ID access audit post](https://pisinger.github.io/posts/microsoft-entra-agent-id-auditing-agent-access-across-identities/): one identity shared by every agent in the project.
+The sign-in inventory above has a blind spot. Every Foundry agent and most Copilot Studio agents ran tools and model calls under an Entra agent ID that never requested a token of its own. They appear only in the Agent 365 runtime events in `CloudAppEvents`, and their outbound calls go through the Foundry project managed identity instead. That is the `project-managed-identity` option I described in [the Agent ID access audit post](https://pisinger.github.io/blog/posts/microsoft-entra-agent-id-auditing-agent-access-across-identities/): one identity shared by every agent in the project.
 
 This query lists the agents seen at runtime and checks whether their own identity ever signed in:
 

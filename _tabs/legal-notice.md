@@ -36,7 +36,7 @@ Any scripts, queries, or configurations shared here are provided as-is — alway
 
 ## Data protection
 
-Details on how personal data is processed on this site — hosting, web analytics, contact by email, and your rights — are set out in the separate [Privacy Policy](/privacy/).
+Details on how personal data is processed on this site — hosting, web analytics, contact by email, and your rights — are set out in the separate [Privacy Policy]({{ '/privacy/' | relative_url }}).
 
 ---
 
@@ -72,4 +72,4 @@ Sämtliche geteilten Skripte, Abfragen oder Konfigurationen werden ohne Gewähr 
 
 ## Datenschutz
 
-Einzelheiten zur Verarbeitung personenbezogener Daten auf dieser Website — Hosting, Webanalyse, Kontaktaufnahme per E-Mail und Ihre Rechte — finden Sie in der separaten [Datenschutzerklärung](/privacy/).
+Einzelheiten zur Verarbeitung personenbezogener Daten auf dieser Website — Hosting, Webanalyse, Kontaktaufnahme per E-Mail und Ihre Rechte — finden Sie in der separaten [Datenschutzerklärung]({{ '/privacy/' | relative_url }}).

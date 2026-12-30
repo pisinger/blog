@@ -9,7 +9,7 @@ render_with_liquid: false
 
 Hey there 🖖 - In a recent project, I tackled a scenario where we aimed to enhance container network observability for Arc-enabled clusters deployed at customer edge sites to potentially utilize the collected signals in Microsoft Sentinel and respecitively in Defender XDR.
 
-Unlike AKS nodes, where we can leverage tools like `VNet Flow Logs` or `DNS Security Policies` for deep network insights on VNet level as described in [my previous blog post](https://pisinger.github.io/posts/detection-of-malicious-outbound-connections-with-dns-mapping), edge environments may lack the necessary network and monitoring infrastructure. This results in limited egress logging and monitoring capabilities, making it harder to detect suspicious behavior and anomalies in central manner.
+Unlike AKS nodes, where we can leverage tools like `VNet Flow Logs` or `DNS Security Policies` for deep network insights on VNet level as described in [my previous blog post](https://pisinger.github.io/blog/posts/detection-of-malicious-outbound-connections-with-dns-mapping), edge environments may lack the necessary network and monitoring infrastructure. This results in limited egress logging and monitoring capabilities, making it harder to detect suspicious behavior and anomalies in central manner.
 
 > 👉If you would prefer not to scroll through the entire blog post, you can access the YAML here <https://github.com/pisinger/scripts-lib/blob/main/k8s/inspektor-gadget-ig-ds-multi-gadgets.yaml> and the KQL queries here <https://github.com/pisinger/hunting/blob/main/container-signals-via-inspektor-gadget.kql> 😅
 {: .prompt-info}
@@ -211,7 +211,7 @@ kubectl delete ds ig -n gadget
 
 To verify that the DaemonSet with the multi gadget is running and properly collecting logs, you may want to use k9s <https://github.com/derailed/k9s>
 
-![img-description](/assets/img/posts/edge-container-observability-using-inspektor-gadget/k9s-running-ig-containers-with-gadgets.png)
+![img-description]({{ '/assets/img/posts/edge-container-observability-using-inspektor-gadget/k9s-running-ig-containers-with-gadgets.png' | relative_url }})
 
 ## 🔍 Hunting across the collected signals
 

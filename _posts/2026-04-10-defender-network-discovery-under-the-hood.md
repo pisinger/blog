@@ -12,7 +12,7 @@ Microsoft Defender Endpoint's standard (active) discovery probes hosts on the lo
 > ⚠️ One important clarification upfront: MDE does **not** perform a full subnet sweep. Active probing is **targeted** - it only scans hosts that have already been observed passively (e.g. via broadcast/multicast traffic, ARP, etc.). So don't expect to see probes against every IP in the /24. It's also worth noting that active probing is scoped exclusively to unmanaged and unknown devices - anything already onboarded to Defender is excluded from scanning.
 {: .prompt-warning}
 
-> Also worth checking: the Windows Event Log for SenseIR events, which can surface discovery activity on the device. More details here: <https://pisinger.github.io/posts/defender-endpoint-air-local-senseir-events/>
+> Also worth checking: the Windows Event Log for SenseIR events, which can surface discovery activity on the device. More details here: <https://pisinger.github.io/blog/posts/defender-endpoint-air-local-senseir-events/>
 {: .prompt-tip}
 
 ## 🔍 Extracting the Scan Activity from the Device Timeline
@@ -139,7 +139,7 @@ Below a list of scanned ports in my enviornment
 9090, 9100, 9293, 17990, 22443, 32111, 49443, 62078
 ```
 
-![img-description](/assets/img/posts/defender-network-discovery-under-the-hood/defender-kql-sample.png)
+![img-description]({{ '/assets/img/posts/defender-network-discovery-under-the-hood/defender-kql-sample.png' | relative_url }})
 
 > Keep in mind that `DeviceNetworkEvents` is not a full packet capture. From my own testing it aligned well with what a dedicated network monitoring solution captured when looking to active probing through device discovery feature.
 {: .prompt-info}

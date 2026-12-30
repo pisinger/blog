@@ -77,7 +77,7 @@ DeviceProcessEvents
     Urls
 ```
 
-![img-description](/assets/img/posts/defender-advanced-hunting-ai-url-clicks-git-repo-targets/url-click-events-browser.png)
+![img-description]({{ '/assets/img/posts/defender-advanced-hunting-ai-url-clicks-git-repo-targets/url-click-events-browser.png' | relative_url }})
 
 The result is not just "a user opened something in Chrome". You get the full URL, the domain, the browser process, the user, the device, and the parent process that caused the handoff.
 
@@ -122,7 +122,7 @@ DeviceNetworkEvents
 //| where GitRepoUrl contains "git.internal.example"
 ```
 
-![img-description](/assets/img/posts/defender-advanced-hunting-ai-url-clicks-git-repo-targets/hunt-for-git-repos.png)
+![img-description]({{ '/assets/img/posts/defender-advanced-hunting-ai-url-clicks-git-repo-targets/hunt-for-git-repos.png' | relative_url }})
 
 This version is nice because it answers two questions at once: which repo URL was present in the `git` command line, and which remote network endpoint was involved at the time. The `GitRepoUrl` value is still extracted from `InitiatingProcessCommandLine`, but the surrounding event is network telemetry.
 

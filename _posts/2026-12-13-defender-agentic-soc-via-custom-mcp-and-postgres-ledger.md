@@ -28,7 +28,7 @@ The idea is simple: own your agents, control your logic, keep the architecture l
 - **Agent Runtime agnostic.** One MCP, one shared ledger.
 - **Guardrails.** Bounded capabilities and auditable actions.
 
-![Your SOC, your agents: incident changes, scheduled hunts, daily and weekly jobs, threat campaigns, and a Perception design idea start specialized agents that share one Defender MCP, a PostgreSQL ledger, and a Blob report archive](/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/defender-agentic-soc-principles.svg)
+![Your SOC, your agents: incident changes, scheduled hunts, daily and weekly jobs, threat campaigns, and a Perception design idea start specialized agents that share one Defender MCP, a PostgreSQL ledger, and a Blob report archive]({{ '/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/defender-agentic-soc-principles.svg' | relative_url }})
 _The whole picture on one page: what starts the work, which agents pick it up, and the shared backbone. Dashed boxes are design ideas, not built._
 
 > **Sample and status:** the [Defender Agentic SOC repository](https://github.com/pisinger/defender-agentic-soc) contains the infrastructure, Function code, agent instructions, and deployment scripts. This post reflects the source as of December 17, 2026. It is a lab sample, not a production deployment.
@@ -36,7 +36,7 @@ _The whole picture on one page: what starts the work, which agents pick it up, a
 
 ## 🧩 The Architecture at a Glance
 
-![Foundry agents share one Defender MCP on Azure Functions; a Jobs dispatcher with Storage queue and PostgreSQL ledger starts runs; optional Logic Apps start agents or act as HITL tools](/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/architecture.svg)
+![Foundry agents share one Defender MCP on Azure Functions; a Jobs dispatcher with Storage queue and PostgreSQL ledger starts runs; optional Logic Apps start agents or act as HITL tools]({{ '/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/architecture.svg' | relative_url }})
 
 | Component | Responsibility |
 |---|---|
@@ -52,7 +52,7 @@ The two Function Apps share one code package but have separate managed identitie
 > **Agent runtime agnostic by design.** The core of this sample is the Defender MCP and its PostgreSQL state, not the agent runtime. Evidence shaping, caching, memory, run ledger, budgets, and write gates all live behind the MCP, so Foundry agents, the Copilot harness, or another MCP-capable host use the same tools and share the same state. Foundry is where I run the agents today; it is not where the logic lives.
 {: .prompt-tip}
 
-![Repository tree: agents, docs, Jobs functions, Bicep infrastructure, the Defender MCP server, hunting queries, scripts, tools and GitHub workflows, with the purpose of each folder](/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/repo-structure.svg)
+![Repository tree: agents, docs, Jobs functions, Bicep infrastructure, the Defender MCP server, hunting queries, scripts, tools and GitHub workflows, with the purpose of each folder]({{ '/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/repo-structure.svg' | relative_url }})
 _Where things live in the repository: one folder per agent, one MCP, query sources by domain, and Bicep modules per area._
 
 ## 🧭 Why My Own MCP, and Why Foundry
@@ -61,13 +61,13 @@ I used Sentinel's data exploration MCP a lot. It was easy to bring in, because C
 
 Foundry is where I prefer to run the agents. I can iterate on instructions in the playground, follow tool calls in the trace view, and version every agent. Each agent also gets its own [Microsoft Entra agent identity](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#agent-identity-and-endpoint), which I would otherwise have to build myself.
 
-![Foundry agent list with the incident orchestrator, its specialists, the hunting orchestrator, the hunters, and the standalone agents](/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/foundry-agent-roster.png)
+![Foundry agent list with the incident orchestrator, its specialists, the hunting orchestrator, the hunters, and the standalone agents]({{ '/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/foundry-agent-roster.png' | relative_url }})
 _The roster in Foundry: 25 agents, each with its own version and Microsoft Entra agent identity._
 
-![Foundry project monitoring with agent runs, token usage, errors, and model duration across the agents](/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/foundry-project-monitoring.png)
+![Foundry project monitoring with agent runs, token usage, errors, and model duration across the agents]({{ '/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/foundry-project-monitoring.png' | relative_url }})
 _Foundry project monitoring in my lab on November 29, 2026: runs, token usage, errors, and model duration per agent. Some agent names are older names or test agents from that day._
 
-![Foundry trace list with one trace ID per agent run, status, duration, and token counts](/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/foundry-agent-runs-and-their-trace-ids.png)
+![Foundry trace list with one trace ID per agent run, status, duration, and token counts]({{ '/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/foundry-agent-runs-and-their-trace-ids.png' | relative_url }})
 _The trace view: one trace ID per Agent Framework run, which is what my run ledger keys on._
 
 That identity also shows up in Defender XDR. I can take the project's agents from `AgentsInfo` and find multi-agent traces in `CloudAppEvents`, which is handy for following an orchestrator and its A2A calls:
@@ -105,7 +105,7 @@ Agent Framework is still the default runtime. The [Copilot harness](https://lear
 
 ## 🔍 One Incident, End to End
 
-![End-to-end incident flow from the Jobs dispatcher through the Storage queue and PostgreSQL ledger to the orchestrator, specialists, and gated write-back](/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/incident-flow.svg)
+![End-to-end incident flow from the Jobs dispatcher through the Storage queue and PostgreSQL ledger to the orchestrator, specialists, and gated write-back]({{ '/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/incident-flow.svg' | relative_url }})
 
 The dispatcher **pulls** changed incidents every five minutes; nothing pushes work into the agents. An incident waits for a short settle window so Defender can finish correlating alerts, and a state hash decides whether anything relevant changed since the last run. The worker then starts the incident orchestrator and records the run in a PostgreSQL ledger, so a restarted worker resumes the saved run instead of starting a second investigation.
 
@@ -128,12 +128,12 @@ The orchestrator investigates the incident-wide picture itself (timeline, IOC sp
 
 Every agent, including each specialist called through A2A, also archives its complete Markdown report in a private Blob container, grouped by date, agent, and root trace. A lifecycle rule deletes reports after 90 days. The merged comment is what the analyst reads first; the individual reports are there when someone wants to check how a specialist got to its result.
 
-![agent-runs Blob container with a date and trace folder holding the orchestrator report and a subAgents folder](/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/foundry-agent-response-artifact-on-storage-account.png)
+![agent-runs Blob container with a date and trace folder holding the orchestrator report and a subAgents folder]({{ '/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/foundry-agent-response-artifact-on-storage-account.png' | relative_url }})
 _One orchestrator run in the archive: date folders, then start time, agent prefix, and trace ID, with the specialist reports under `subAgents/`._
 
 ## 🎯 Focused and Open-Ended Hunting
 
-![Agent mesh: incident orchestrator with A2A specialists, hunting orchestrator with focused hunters, the standalone nightly general hunter, and Jobs starting follow-ups directly](/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/agent-mesh.svg)
+![Agent mesh: incident orchestrator with A2A specialists, hunting orchestrator with focused hunters, the standalone nightly general hunter, and Jobs starting follow-ups directly]({{ '/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/agent-mesh.svg' | relative_url }})
 
 Hunting has four entry points, on purpose:
 
@@ -144,7 +144,7 @@ Hunting has four entry points, on purpose:
 
 Every hunter can raise a guarded Defender alert through the Microsoft Graph beta [`createAlert`](https://learn.microsoft.com/en-us/graph/api/security-alert-createalert?view=graph-rest-beta&tabs=http) action; Defender XDR does the correlation.
 
-![Defender XDR incident built from four HUNT alerts, tagged by the agents, with an AI recommendation task in the case](/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/defender-xdr-agent-hunter-created-alerts.png)
+![Defender XDR incident built from four HUNT alerts, tagged by the agents, with an AI recommendation task in the case]({{ '/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/defender-xdr-agent-hunter-created-alerts.png' | relative_url }})
 _Four hunt alerts that Defender XDR correlated into one multi-stage incident. The incident orchestrator then investigated it, added its tags, and created a `verify_entity_coverage` task._
 
 The rest of the roster runs standalone: tenant inventory, exploitable CVEs, exposure prioritization, detection engineering, Defender administration auditing, and run health.
@@ -181,7 +181,7 @@ The limits stay in code. MCP accepts campaign queries and alerts only for an act
 
 A new agent should mostly add a procedure, a tool allow list, a scenario policy, and an output contract: one folder with `agent.json` and `instructions.md`. Parsing, caching, validation, and error handling live once in the MCP. The trade-off is clear: a shared service is easier to reuse but concentrates permissions, so I keep the code modular enough to split it by scenario later.
 
-![Defender MCP tool groups and which agents may call them, generated from the TOOLS registry and each agent.json allow list](/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/mcp-tools.svg)
+![Defender MCP tool groups and which agents may call them, generated from the TOOLS registry and each agent.json allow list]({{ '/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/mcp-tools.svg' | relative_url }})
 
 The matrix is generated from the code, so it shows the gaps as well: the app investigator has no threat-intelligence tools, and the admin auditor does not use investigation memory. Those are deliberate scope choices, and the allow list makes them visible.
 
@@ -211,9 +211,9 @@ The same approach applies to device pivots, identity activity, inventory, and na
 
 The MCP records every tool outcome in PostgreSQL. If a run dies after retrieving most of its evidence, the next invocation reads its checkpoint, and repeated tool calls are answered from stored results while they are still fresh. I do not try to restore the failed conversation; I only keep the retrieval work.
 
-![PostgreSQL separates durable investigation state from queue delivery](/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/postgres-agent-memory-ledger.svg)
+![PostgreSQL separates durable investigation state from queue delivery]({{ '/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/postgres-agent-memory-ledger.svg' | relative_url }})
 
-![Invocation A stores incident and entity tool results in PostgreSQL, then the model request fails; invocation B reads the checkpoint, reuses fresh cached results, runs remaining and live checks, and finishes with permitted write-back](/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/invocation-recovery.svg)
+![Invocation A stores incident and entity tool results in PostgreSQL, then the model request fails; invocation B reads the checkpoint, reuses fresh cached results, runs remaining and live checks, and finishes with permitted write-back]({{ '/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/invocation-recovery.svg' | relative_url }})
 _A simplified recovery sequence, not a captured trace._
 
 Reuse is conditional. Expired results, changed inputs, and latest-data hunts go live again. Completion is also scoped by agent scenario and instruction revision: a phishing assessment is not a finished identity investigation, and changed instructions invalidate a completed result without throwing away every fresh tool result.
@@ -338,7 +338,7 @@ low      | investigate | AI recommendation: verify_entity_coverage — device:ws
 
 And this is what a real comment looks like in the Defender portal. This one is part 2 of 3, because the server splits a longer result to fit the comment limit:
 
-![AI triage comment in the Defender portal with evidence, gaps, recommended next steps, and the server-written footer](/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/defender-xdr-agent-added-comment-sample.png)
+![AI triage comment in the Defender portal with evidence, gaps, recommended next steps, and the server-written footer]({{ '/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/defender-xdr-agent-added-comment-sample.png' | relative_url }})
 _A comment from my lab: evidence with defanged IPs, the gaps that were not retrieved, a next step, and the footer with agent and specialist versions, trace ID, and time._
 
 > A well-formed JSON block is an integration convenience, not permission to act. Validate it against the schema before a Logic App or another consumer does anything with it, and keep a human in the loop for disruptive response actions.
@@ -348,7 +348,7 @@ _A comment from my lab: evidence with defanged IPs, the gaps that were not retri
 
 Every write needs its feature switch, the right scenario policy, a Foundry run context, and room in its budget. The MCP write surface is asymmetric on purpose: comments, add-only tags, and escalation. No closing, no benign classification, no severity reduction. A wrong agent decision can make an incident more visible, never hide it, and that is exactly the opposite of what a prompt injection in a phishing mail would ask for.
 
-![Write gates: each write path passes a feature switch, a scenario policy, and per-run or per-hour budgets before reaching Defender](/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/write-gates.svg)
+![Write gates: each write path passes a feature switch, a scenario policy, and per-run or per-hour budgets before reaching Defender]({{ '/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/write-gates.svg' | relative_url }})
 
 > On top sits one emergency switch. `AGENT_FULL_BLOCK` rejects MCP calls and blocks automatic Jobs starts and resumes. 
 {: .prompt-danger}
@@ -366,13 +366,13 @@ Those identities do not make every agent independently authenticated. The sample
 
 In the sample, an incident trigger or a manual call starts an agent, and a separate workflow applies the result with its own identity. The other direction, an agent calling a Logic App as an MCP tool to ask a human for approval, is where I want disruptive response actions to live. That needs Logic Apps Standard, where [workflows as MCP tools](https://learn.microsoft.com/azure/logic-apps/create-model-context-protocol-server-standard) are in preview, and it is not wired yet.
 
-![Logic App design: Consumption workflows for incident-triggered and manual starts, a separate apply step, and where custom approval steps fit](/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/logicapp-design.svg)
+![Logic App design: Consumption workflows for incident-triggered and manual starts, a separate apply step, and where custom approval steps fit]({{ '/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/logicapp-design.svg' | relative_url }})
 
 The checked-in path has four small Consumption workflows: `-manual` and `-sentinel` accept an incident start, `-run` invokes the allowed agent and retrieves its result, and `-apply` validates the proposal and writes back. Keeping apply separate lets its identity and decision rules differ from the investigation tools.
 
 I prefer that separation because the response path is what changes most between customers. One wants proposal-only output, another a Teams approval or a ticket, a third the execution of a specifically approved action. The model supplies evidence and a recommendation; the workflow owns the approval and the execution credentials. An approval should authorize one concrete action on one target, not whatever the agent asks next.
 
-> **Human approval in practice:** I built exactly this direction in an earlier post, [Agentic Incident Response with Foundry and Logic Apps - Human Approval Without Custom MCP Code](https://pisinger.github.io/posts/agentic-incident-response-foundry-logic-apps-human-approval/). A Foundry agent calls Logic Apps Standard workflows exposed as MCP tools, the workflow asks a human for approval (I prefer a Teams adaptive card over email), and only an explicit approval lets the Logic App's own managed identity run the Defender action. That is the building block I would wire into this sample for disruptive response actions.
+> **Human approval in practice:** I built exactly this direction in an earlier post, [Agentic Incident Response with Foundry and Logic Apps - Human Approval Without Custom MCP Code](https://pisinger.github.io/blog/posts/agentic-incident-response-foundry-logic-apps-human-approval/). A Foundry agent calls Logic Apps Standard workflows exposed as MCP tools, the workflow asks a human for approval (I prefer a Teams adaptive card over email), and only an explicit approval lets the Logic App's own managed identity run the Defender action. That is the building block I would wire into this sample for disruptive response actions.
 {: .prompt-tip}
 
 Logic Apps stay optional for routine work. The MCP already writes the orchestrator's bounded comment and tasks through its own gates, so the background dispatcher does not need a playbook to run.
@@ -383,7 +383,7 @@ My default operating model is triggers, not someone opening a chat for every inc
 
 In practice autonomous runs start in four ways. The diagram shows the Jobs-driven paths:
 
-![Autonomous runs: event-driven incident investigation, schedule-driven threat hunting and daily CVE snapshots, all started by Jobs; campaigns run from Foundry routines](/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/autonomous-runs.svg)
+![Autonomous runs: event-driven incident investigation, schedule-driven threat hunting and daily CVE snapshots, all started by Jobs; campaigns run from Foundry routines]({{ '/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/autonomous-runs.svg' | relative_url }})
 
 - **Incident investigation is event-driven.** A changed incident is the trigger, and the incident orchestrator works on exactly one incident per run. The output is an update on that incident: a comment, tags, maybe an escalation or an analyst task.
 - **Threat hunting is schedule-driven.** Nobody hands a hunter an incident. The clock starts the hunting orchestrator every six hours and the general hunter every night, and a due follow-up starts the hunter that queued it. The output is a hypothesis tested against the tenant: a hunt summary, at most a few corroborated alerts, and maybe one follow-up.
@@ -407,7 +407,7 @@ Relatively cheap is a design goal, not a result yet. Shared retrieval, smaller p
 
 Before I make a cost claim, I want tokens per completed investigation, repeated upstream calls, retry rates, and the database baseline. Foundry's [cost controls](https://learn.microsoft.com/azure/foundry/concepts/cost-controls) can track model usage and apply alerts, but they are preview and do not cover tool or compute charges. The Jobs daily run cap is a separate application control.
 
-![Foundry cost view with billed cost, month-end forecast, token usage, and estimated token cost per agent](/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/foundry-monitor-costs-per-agent.png)
+![Foundry cost view with billed cost, month-end forecast, token usage, and estimated token cost per agent]({{ '/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/foundry-monitor-costs-per-agent.png' | relative_url }})
 _The Foundry cost view for my lab project at the end of November: about €1.61 billed model cost for one week of lab runs and an estimated token cost per agent. This covers model usage only, not Functions, PostgreSQL, or storage, and lab volume says little about a production tenant._
 
 ## 🔗 Perception and Custom Agents - Better Together
@@ -416,7 +416,7 @@ I do not want to rebuild Microsoft Perception, and I do not want my agents to co
 
 In my design, the incident orchestrator starts that handoff. It already knows after its own run whether the scope is complete, how confident it is, and how many entity types the incident touches. That makes it a good place to decide on escalation, and a bad place to wait for one: a deep Perception investigation can take far longer than I want any Foundry run to stay open.
 
-![Open design: the incident orchestrator escalates to Microsoft Perception through a gated request; the Jobs Function runs the session and starts the Perception incident update agent for the result](/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/perception-escalation.svg)
+![Open design: the incident orchestrator escalates to Microsoft Perception through a gated request; the Jobs Function runs the session and starts the Perception incident update agent for the result]({{ '/assets/img/posts/defender-agentic-soc-via-custom-mcp-and-postgres-ledger/perception-escalation.svg' | relative_url }})
 
 The flow I have in mind reuses patterns the sample already has:
 

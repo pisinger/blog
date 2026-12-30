@@ -33,9 +33,9 @@ Microsoft describes the feature I am referring to as follows:
 > Source: [What's new in Defender for Cloud](https://learn.microsoft.com/en-us/azure/defender-for-cloud/release-notes#container-level-misconfiguration-recommendations-for-kubernetes-preview)
 {: .prompt-info}
 
-![img-description](/assets/img/posts/defender-containers-blocking-kubernetes-misconfigurations-vap/new-agentless-kspm-for-containers.png)
+![img-description]({{ '/assets/img/posts/defender-containers-blocking-kubernetes-misconfigurations-vap/new-agentless-kspm-for-containers.png' | relative_url }})
 
-> FYI - The image gate is another mechanism, part of the gated deployment feature in Defender for Containers. It evaluates vulnerability findings associated with a container image, which requires a lookup against Defender's scan results — external state that CEL cannot reach from inside the API server. That gate therefore still runs as a validating admission webhook. I cover it in more detail in [Defender Containers - Gated Deployment - Blocking Vulnerable Container Images](https://pisinger.github.io/posts/defender-for-containers-gated-deployment-blocking-vulnerable-images).
+> FYI - The image gate is another mechanism, part of the gated deployment feature in Defender for Containers. It evaluates vulnerability findings associated with a container image, which requires a lookup against Defender's scan results — external state that CEL cannot reach from inside the API server. That gate therefore still runs as a validating admission webhook. I cover it in more detail in [Defender Containers - Gated Deployment - Blocking Vulnerable Container Images](https://pisinger.github.io/blog/posts/defender-for-containers-gated-deployment-blocking-vulnerable-images).
 {: .prompt-tip}
 
 ## 🧭 What the feature evaluates
@@ -75,15 +75,15 @@ Before enabling the feature, confirm the following:
 > Microsoft documents Kubernetes API access as a prerequisite for automatic provisioning, and the Helm installation requires `defender-admission-controller.enableMisconfigurationPolicies=true`. These settings allow Defender to reconcile the misconfiguration policies into the cluster's native admission resources.
 {: .prompt-info}
 
-![img-description](/assets/img/posts/defender-containers-blocking-kubernetes-misconfigurations-vap/mdc-gated-deployment-plan-enablement.png)
+![img-description]({{ '/assets/img/posts/defender-containers-blocking-kubernetes-misconfigurations-vap/mdc-gated-deployment-plan-enablement.png' | relative_url }})
 
 Next go for Security Policy blade and create a new misconfiguration policy. The default policy is already in `Audit` mode, so you can start with that and then create a custom policy for blocking.
 
-![img-description](/assets/img/posts/defender-containers-blocking-kubernetes-misconfigurations-vap/mdc-security-policies.png)
+![img-description]({{ '/assets/img/posts/defender-containers-blocking-kubernetes-misconfigurations-vap/mdc-security-policies.png' | relative_url }})
 
 For my custom policy, I selected a few rules to block and for the rest I kept the default audit misconfiguration policy to handle the rest.
 
-![img-description](/assets/img/posts/defender-containers-blocking-kubernetes-misconfigurations-vap/policy-misconfig-2.png)
+![img-description]({{ '/assets/img/posts/defender-containers-blocking-kubernetes-misconfigurations-vap/policy-misconfig-2.png' | relative_url }})
 
 ## 🛠️ Manual Helm installation
 
@@ -130,7 +130,7 @@ Keep the admission-policy switch explicit. The current public documentation stil
 
 Once the feature is enabled, the portal policy is translated into Defender policy templates, parameter resources and native `ValidatingAdmissionPolicy` (VAP) objects with their bindings. All of it lands in the cluster as ordinary Kubernetes objects, so the normal toolchain is enough to inspect the result.
 
-Start cluster-wide and confirm the Defender pods are running. The admission controller publishes policy updates and runs the image gate (see [Defender for Containers Gated Deployment - Blocking Vulnerable Container Images](https://pisinger.github.io/posts/2026-08-07-defender-for-containers-gated-deployment-blocking-vulnerable-images.md)); the collectors and publisher handle the common defender telemetry collection and publishing:
+Start cluster-wide and confirm the Defender pods are running. The admission controller publishes policy updates and runs the image gate (see [Defender for Containers Gated Deployment - Blocking Vulnerable Container Images](https://pisinger.github.io/blog/posts/2026-08-07-defender-for-containers-gated-deployment-blocking-vulnerable-images.md)); the collectors and publisher handle the common defender telemetry collection and publishing:
 
 ```bash
 kubectl get pods -A | grep defender
@@ -244,7 +244,7 @@ Error from server (Forbidden): pods "ps-http-echo" is forbidden: ValidatingAdmis
 
 The default bindings reported violations in `Audit` mode, while the custom binding changed the final result to `Forbidden`. The pod never became an admitted workload. You can check the violations also in the Defender portal under `Environment → Security Rules → Admission Monitoring` as shown in the screenshot below:
 
-![img-description](/assets/img/posts/defender-containers-blocking-kubernetes-misconfigurations-vap/policy-misconfig-in-action.png)
+![img-description]({{ '/assets/img/posts/defender-containers-blocking-kubernetes-misconfigurations-vap/policy-misconfig-in-action.png' | relative_url }})
 
 After correcting some workload settings, the request got further and finally deployed the pod. For this, I did run the below by setting `automountServiceAccountToken` to `false` and `readOnlyRootFilesystem` to `true` to satisfy the misconfiguration gate:
 

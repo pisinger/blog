@@ -154,12 +154,12 @@ Manual run from the incident in Microsoft Defender / Sentinel
         Add one summary or fallback comment
 ```
 
-![High-level Entity Analyzer Agent summary workflow](/assets/img/posts/sentinel-mcp-entity-analyzer-in-logic-apps/entity-analyzer-agent-summary.svg)
+![High-level Entity Analyzer Agent summary workflow]({{ '/assets/img/posts/sentinel-mcp-entity-analyzer-in-logic-apps/entity-analyzer-agent-summary.svg' | relative_url }})
 *High-level flow with the permissions used by each workflow stage.*
 
 The implementation choice I care about most is keeping the entity types separate. The workflow extracts related entities from the incident, normalizes `Account` and `User` to a user analysis, `Url` to a URL analysis, and `DnsResolution`/`Dns` to a URL analysis using the domain value. Each filtered entity produces one normalized finding, including skipped and failed items, so the final counts remain visible.
 
-![Entity Analyzer loop in the Logic App](/assets/img/posts/sentinel-mcp-entity-analyzer-in-logic-apps/logic-app-sentinel-mcp-entity-analyzer-flow.png)
+![Entity Analyzer loop in the Logic App]({{ '/assets/img/posts/sentinel-mcp-entity-analyzer-in-logic-apps/logic-app-sentinel-mcp-entity-analyzer-flow.png' | relative_url }})
 *The per-entity loop analyzes supported entities and records skipped or failed findings.*
 
 IP entities are deliberately retained as `skipped` findings when `reportIpEntities` is enabled. That makes the comment say “this IP was present but not analyzed” instead of silently changing the incident counts. They are never sent to the analyzer; in my tests, submitting an IP address returned `InvalidField`.
@@ -184,7 +184,7 @@ For a user, the connector documentation shows a Microsoft Entra object ID or UPN
 
 The underlying analyzer is asynchronous - the MCP tool starts an analysis and retrieves it with `get_entity_analysis` - but the Logic Apps Entity Analyzer action wraps both phases into one connector call. The loop therefore collects normalized findings instead of writing a Sentinel comment for every entity. After the loop, the workflow sends a trimmed payload and the incident context to one native Logic Apps `Agent` action with no tools, then writes one comment containing the summary, risk key, and counts of analyzed, skipped, and unresolved entities.
 
-![Logic Apps Agent summary and fallback flow](/assets/img/posts/sentinel-mcp-entity-analyzer-in-logic-apps/logic-app-agent-summarize-flow.png)
+![Logic Apps Agent summary and fallback flow]({{ '/assets/img/posts/sentinel-mcp-entity-analyzer-in-logic-apps/logic-app-agent-summarize-flow.png' | relative_url }})
 *The no-tools Agent produces the summary, with a raw-comment fallback if the agent fails or returns no content.*
 
 If the Agent fails, times out, or returns empty content, the workflow posts pre-rendered HTML blocks from the same `findings` array. The model improves readability; it is not the system of record.

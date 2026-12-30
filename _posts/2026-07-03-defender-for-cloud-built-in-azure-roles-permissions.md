@@ -15,7 +15,7 @@ Microsoft's Azure RBAC documentation is still the official starting point for un
 
 The source snapshot contains 34 built-in roles carrying the `Defender` name prefix and 372 individual permission entries. Twenty-seven of them are genuine Defender for Cloud service roles. The remaining seven - every role named `Defender Unified RBAC *` - belong to a different product, so I have flagged them in place rather than dropping them from the extract.
 
-> ⚠️ The seven `Defender Unified RBAC *` roles are **not** Defender for Cloud roles. They are the Azure-side backing roles for Microsoft Sentinel in the Defender unified RBAC (URBAC) model, written into Azure RBAC automatically when a Sentinel workspace is activated in URBAC in the Defender portal. Nothing in Defender for Cloud assigns or consumes them. Details in [Microsoft Sentinel in Defender Unified RBAC](/posts/microsoft-sentinel-defender-unified-rbac-urbac-roles-permissions/) and in the section [The Defender Unified RBAC Roles Belong to Sentinel](#the-defender-unified-rbac-roles-belong-to-sentinel) below.
+> ⚠️ The seven `Defender Unified RBAC *` roles are **not** Defender for Cloud roles. They are the Azure-side backing roles for Microsoft Sentinel in the Defender unified RBAC (URBAC) model, written into Azure RBAC automatically when a Sentinel workspace is activated in URBAC in the Defender portal. Nothing in Defender for Cloud assigns or consumes them. Details in [Microsoft Sentinel in Defender Unified RBAC]({{ '/posts/microsoft-sentinel-defender-unified-rbac-urbac-roles-permissions/' | relative_url }}) and in the section [The Defender Unified RBAC Roles Belong to Sentinel](#the-defender-unified-rbac-roles-belong-to-sentinel) below.
 {: .prompt-warning}
 
 > Official Azure RBAC documentation: <https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles>
@@ -124,7 +124,7 @@ They are the Azure-side counterparts of the Microsoft Defender unified RBAC (URB
 
 Their permission tables are kept below with the rest of the extract, since the whole point of this post is a complete flattening of what `Get-AzRoleDefinition` returns. Treat them as read-only forensics: do not assign them by hand, and do not count them when sizing Defender for Cloud delegation.
 
-> The role mapping, the URBAC permission groups, what activation actually changes, and row-level Sentinel scoping are covered in [Microsoft Sentinel in Defender Unified RBAC](/posts/microsoft-sentinel-defender-unified-rbac-urbac-roles-permissions/). Microsoft's mapping table: <https://learn.microsoft.com/en-us/defender-xdr/compare-rbac-roles#microsoft-sentinel>
+> The role mapping, the URBAC permission groups, what activation actually changes, and row-level Sentinel scoping are covered in [Microsoft Sentinel in Defender Unified RBAC]({{ '/posts/microsoft-sentinel-defender-unified-rbac-urbac-roles-permissions/' | relative_url }}). Microsoft's mapping table: <https://learn.microsoft.com/en-us/defender-xdr/compare-rbac-roles#microsoft-sentinel>
 {: .prompt-info}
 
 ## Defender Agentless VM Scan

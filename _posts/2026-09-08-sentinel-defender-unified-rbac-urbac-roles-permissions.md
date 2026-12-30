@@ -7,7 +7,7 @@ tags: [sentinel, defender, defender-xdr, urbac, unified-rbac, rbac, permissions,
 render_with_liquid: false
 ---
 
-While flattening the Defender role definitions for [Defender for Cloud - Built-in Azure Roles and Permissions](/posts/defender-for-cloud-built-in-azure-roles-permissions/), seven roles fell out of `Get-AzRoleDefinition` that had no business sitting in a Defender for Cloud list. They all carry the prefix `Defender Unified RBAC`, and the description Microsoft ships with them is circular to the point of being useless: *"This role is managed and assigned automatically by the Defender Unified RBAC system."* In the Azure portal role picker the full description goes on a little further, covered in the activation section below.
+While flattening the Defender role definitions for [Defender for Cloud - Built-in Azure Roles and Permissions]({{ '/posts/defender-for-cloud-built-in-azure-roles-permissions/' | relative_url }}), seven roles fell out of `Get-AzRoleDefinition` that had no business sitting in a Defender for Cloud list. They all carry the prefix `Defender Unified RBAC`, and the description Microsoft ships with them is circular to the point of being useless: *"This role is managed and assigned automatically by the Defender Unified RBAC system."* In the Azure portal role picker the full description goes on a little further, covered in the activation section below.
 
 The permission sets are the giveaway. There is not a single `Microsoft.Security/*` action between them - it is `Microsoft.SecurityInsights/*` and `Microsoft.OperationalInsights/workspaces/*` all the way down. These are Azure-side role definitions supporting Microsoft Sentinel. When you activate a Sentinel workspace in **Microsoft Defender unified RBAC** (URBAC), the Defender portal synchronizes URBAC role assignments into Azure RBAC using these definitions.
 
@@ -192,7 +192,7 @@ The Azure portal does list these roles in the role picker when you add a role as
 
 That text is just the role's description, not a portal warning. The portal shows no separate prompt, so the only advice against assigning these roles is that last sentence of the description, which is easy to miss. Treat any `Defender Unified RBAC *` assignment you make by hand as temporary: the sync can change it or remove it without telling you. If an identity needs Sentinel access, grant it through a URBAC role in the Defender portal, or through a classic `Microsoft Sentinel *` role in Azure RBAC for workspaces that are not active in URBAC.
 
-The full permission tables for all seven roles, straight out of the role definitions, are in the [appendix](#-appendix---full-role-definitions) at the end of this post - they were originally captured in the [Defender for Cloud roles post](/posts/defender-for-cloud-built-in-azure-roles-permissions/).
+The full permission tables for all seven roles, straight out of the role definitions, are in the [appendix](#-appendix---full-role-definitions) at the end of this post - they were originally captured in the [Defender for Cloud roles post]({{ '/posts/defender-for-cloud-built-in-azure-roles-permissions/' | relative_url }}).
 
 > ⚠️ Once a workspace is active in URBAC, manage its Sentinel permissions **in the Defender portal only**. Changing them in the Azure portal afterwards can produce sync errors; the Defender **Permissions** page then shows a notification telling you how to resolve it. Deactivating a workload silently reverts to the old model - the URBAC roles you built stop taking effect.
 {: .prompt-warning}
@@ -310,7 +310,7 @@ If you are planning this, start by auditing what your analysts already hold in A
 
 ## 📎 Appendix - Full Role Definitions
 
-For reference, here are the complete permission sets of all seven `Defender Unified RBAC *` definitions, exactly as they came out of `Get-AzRoleDefinition` in my 3 September 2026 snapshot. The same tables also appear in the [Defender for Cloud roles post](/posts/defender-for-cloud-built-in-azure-roles-permissions/), where they were originally captured.
+For reference, here are the complete permission sets of all seven `Defender Unified RBAC *` definitions, exactly as they came out of `Get-AzRoleDefinition` in my 3 September 2026 snapshot. The same tables also appear in the [Defender for Cloud roles post]({{ '/posts/defender-for-cloud-built-in-azure-roles-permissions/' | relative_url }}), where they were originally captured.
 
 Two things to read out of them before scrolling the tables:
 

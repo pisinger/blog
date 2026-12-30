@@ -1,6 +1,6 @@
 # PS, Here’s What I Learned
 
-Jekyll source for [pisinger.github.io](https://pisinger.github.io), a blog about Microsoft cloud, security, automation, and related topics.
+Jekyll source for [pisinger.github.io](https://pisinger.github.io/blog), a blog about Microsoft cloud, security, automation, and related topics.
 
 ## Prerequisites
 

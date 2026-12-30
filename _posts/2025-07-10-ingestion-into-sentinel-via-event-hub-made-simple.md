@@ -12,7 +12,7 @@ Hey there 🖖 - In this blog post, I want to introduce you to a preview feature
 > Spoiler alert: In my opinion this is truly a game changer for anyone working with large data volumes streamed to Event Hub and looking to leverage that data in Sentinel! 🚀🥳
 {: .prompt-info}
 
-> updated version: <https://pisinger.github.io/posts/streaming-defender-xdr-into-sentinel-data-lake/>
+> updated version: <https://pisinger.github.io/blog/posts/streaming-defender-xdr-into-sentinel-data-lake/>
 {: .prompt-tip}
 
 What you can expect from this blog post:
@@ -28,7 +28,7 @@ What you can expect from this blog post:
 
 At the end we will have an architecture like this - quite simple, huh? 😊
 
-![img-description](/assets/img/posts/ingestion-into-sentinel-via-event-hub-made-simple/pipeline-architecture.png)
+![img-description]({{ '/assets/img/posts/ingestion-into-sentinel-via-event-hub-made-simple/pipeline-architecture.png' | relative_url }})
 
 Before we get started, let's also quickly recap the key components involved in this process:
 
@@ -107,7 +107,7 @@ foreach ($item in $dataMap) {
 }
 ```
 
-![img-description](/assets/img/posts/ingestion-into-sentinel-via-event-hub-made-simple/event-hubs.png)
+![img-description]({{ '/assets/img/posts/ingestion-into-sentinel-via-event-hub-made-simple/event-hubs.png' | relative_url }})
 
 ## 🛠️2 Create custom table of type aux in desired workspace
 
@@ -200,7 +200,7 @@ foreach ($item in $dataMap) {
 }
 ```
 
-![img-description](/assets/img/posts/ingestion-into-sentinel-via-event-hub-made-simple/workspace-custom-tables.png)
+![img-description]({{ '/assets/img/posts/ingestion-into-sentinel-via-event-hub-made-simple/workspace-custom-tables.png' | relative_url }})
 
 More information around auxiliary tables can be found here: <https://learn.microsoft.com/en-us/azure/azure-monitor/logs/create-custom-table-auxiliary>
 
@@ -216,11 +216,11 @@ To ensure we have a dedicated `Data Collection Rule` (DCR) for each data source 
 
 Although it is technically feasible to consolidate multiple data sources into a single Event Hub and Data Collection Rule (DCR), we opt to assign a dedicated DCR to each source as mentioned above. This strategy improves clarity and separation, simplifies monitoring via metrics such as bytes sent/received per data source, streamlines data ingestion management, and enables horizontal scalability. Additionally, the template comes with diagnostic settings preconfigured for the DCRs. 😊
 
-![img-description](/assets/img/posts/ingestion-into-sentinel-via-event-hub-made-simple/data-collection-rules-metrics.png)
+![img-description]({{ '/assets/img/posts/ingestion-into-sentinel-via-event-hub-made-simple/data-collection-rules-metrics.png' | relative_url }})
 
 You can also check for metrics on Event Hub side as soon as start streaming your data.
 
-![img-description](/assets/img/posts/ingestion-into-sentinel-via-event-hub-made-simple/event-hub-metrics.png)
+![img-description]({{ '/assets/img/posts/ingestion-into-sentinel-via-event-hub-made-simple/event-hub-metrics.png' | relative_url }})
 
 > The DCE needs to be created before going with the below script to create the DCR. If you going for AMPLS, then create the DCE in desired region and associate it with the proper AMPLS scope.
 {: .prompt-warning}
@@ -243,7 +243,7 @@ foreach ($item in $dataMap) {
 }
 ```
 
-![img-description](/assets/img/posts/ingestion-into-sentinel-via-event-hub-made-simple/data-collection-rules.png)
+![img-description]({{ '/assets/img/posts/ingestion-into-sentinel-via-event-hub-made-simple/data-collection-rules.png' | relative_url }})
 
 > For the DCR the most important part the is `streamDeclaration` which needs to be set to **Custom-MyEventHubStream** - this is the special part which allows the DCR to consume data from the Event Hub. Also make sure the DCR is linked to the DCE and the custom table is defined in the `DataFlows` as `outputStream`.
 {: .prompt-info}
@@ -253,7 +253,7 @@ foreach ($item in $dataMap) {
 - `RawData`: Body of the event
 - `Properties`: User properties from the event.
 
-![img-description](/assets/img/posts/ingestion-into-sentinel-via-event-hub-made-simple/data-collection-rules-stream-declaration.png)
+![img-description]({{ '/assets/img/posts/ingestion-into-sentinel-via-event-hub-made-simple/data-collection-rules-stream-declaration.png' | relative_url }})
 
 > In essence, the DCR acts as the consuming client by connecting to the Event Hub via the `AMQP` protocol to efficiently retrieve the data and forwarding it to the designated workspace: <https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-features#read-events>
 {: .prompt-tip}

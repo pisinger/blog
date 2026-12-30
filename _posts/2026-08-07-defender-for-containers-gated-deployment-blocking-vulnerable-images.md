@@ -19,7 +19,7 @@ The feature has been rolling out since late 2025. The following table shows the 
 | Mar 12, 2026 | GA | Kubernetes gated deployment support for AKS Automatic (GA) |
 | May 31, 2026 | Preview | Private clusters protection for gated deployment, binary drift detection, and malware detection |
 
-The separate Kubernetes misconfiguration feature as part of `Gated Deployment` evaluates the workload object itself; I cover that in [Defender for Containers - Blocking Kubernetes Misconfigurations with VAP](https://pisinger.github.io/posts/defender-for-containers-blocking-kubernetes-misconfigurations-vap/).
+The separate Kubernetes misconfiguration feature as part of `Gated Deployment` evaluates the workload object itself; I cover that in [Defender for Containers - Blocking Kubernetes Misconfigurations with VAP](https://pisinger.github.io/blog/posts/defender-for-containers-blocking-kubernetes-misconfigurations-vap/).
 
 ## 🧭 What gated deployment evaluates
 
@@ -63,11 +63,11 @@ For image gating, enable these Defender for Containers capabilities:
 - `Registry Access` for the registry
 - `Security Findings` so vulnerability assessment artifacts are available
 
-![img-description](/assets/img/posts/defender-containers-blocking-kubernetes-misconfigurations-vap/mdc-gated-deployment-plan-enablement.png)
+![img-description]({{ '/assets/img/posts/defender-containers-blocking-kubernetes-misconfigurations-vap/mdc-gated-deployment-plan-enablement.png' | relative_url }})
 
 After the prerequisites are met, Defender creates a default audit rule for high or critical vulnerabilities. The rule is configured under `Vulnerability assessment`. Select "Add rule", choose `Audit` or `Deny`, define the cloud and resource scope, add vulnerability conditions, and optionally configure missing-artifact behaviour, CVE exemptions and resource exemptions.
 
-![img-description](/assets/img/posts/defender-for-containers-gated-deployment-blocking-vulnerable-images/policy-gated-deploy-1.png)
+![img-description]({{ '/assets/img/posts/defender-for-containers-gated-deployment-blocking-vulnerable-images/policy-gated-deploy-1.png' | relative_url }})
 
 For AKS configured through the managed cluster API, the gated deployment agent also needs read access to the ACRs used by the cluster as described at <https://learn.microsoft.com/en-us/azure/defender-for-cloud/gated-deployment-infrastructure-as-code>. The federated subject for the Defender admission controller is:
 
@@ -98,7 +98,7 @@ az tag update \
 
 Before running Helm, confirm that Helm is installed, the cluster version and cloud-provider combination are supported, and the Defender components have the required permissions and outbound connectivity. The exact values below are environment-specific (AKS, EKS, GKE, Arc) and should be adapted to the current installation documentation. 
 
-To also enable [misconfiguration policies](https://pisinger.github.io/posts/defender-for-containers-blocking-kubernetes-misconfigurations-vap/), add the following flag:
+To also enable [misconfiguration policies](https://pisinger.github.io/blog/posts/defender-for-containers-blocking-kubernetes-misconfigurations-vap/), add the following flag:
 
 > --set defender-admission-controller.enableMisconfigurationPolicies=true
 {: .prompt-info}
@@ -155,7 +155,7 @@ Within the admission-controller activity on the webhook path, the registry verif
 
 That points to Ratify, a supply-chain verifier used to resolve OCI referrers and validate attached information such as vulnerability attestations and signatures. In this flow, it connects the image digest in the deployment request with the findings artifact stored alongside it. You can trace it back in the registry by looking for pull requests carrying the same user agent and `application/vnd.oci.image.manifest.v1+json` media type:
 
-The gated deployment path uses a validating webhook rather than the native `ValidatingAdmissionPolicy` path used by the misconfiguration feature as described here <https://pisinger.github.io/posts/defender-for-containers-blocking-kubernetes-misconfigurations-vap/>. The webhook configuration can be inspected with:
+The gated deployment path uses a validating webhook rather than the native `ValidatingAdmissionPolicy` path used by the misconfiguration feature as described here <https://pisinger.github.io/blog/posts/defender-for-containers-blocking-kubernetes-misconfigurations-vap/>. The webhook configuration can be inspected with:
 
 ```bash
 kubectl get validatingwebhookconfigurations -o json \
@@ -320,7 +320,7 @@ There is an uncomfortable reality here: a static rule such as `block every high 
 
 This is why gated deployment supports both resource scoping and exemptions. A rule can be limited to a cluster, namespace or other resource scope, while a narrowly defined exemption can allow a specific vulnerability or resource to proceed. Time-bound exemptions are particularly useful for emergency releases: they make the exception visible and give it an expiry instead of turning a temporary workaround into a permanent hole.
 
-![img-description](/assets/img/posts/defender-for-containers-gated-deployment-blocking-vulnerable-images/policy-gated-deploy-2.png)
+![img-description]({{ '/assets/img/posts/defender-for-containers-gated-deployment-blocking-vulnerable-images/policy-gated-deploy-2.png' | relative_url }})
 
 The same trade-off exists in CI/CD image gates. Pipeline enforcement happens earliest and is the right place for the bulk of the work, but it only covers images that go through the pipeline. Admission control adds a second, independent enforcement point at the cluster boundary — and its distinct value is catching what the pipeline never saw: manual applies, upstream Helm images, operator-injected sidecars. It does not cover already-running workloads, and it can only decide on images that already carry a vulnerability assessment, so the fail-open vs fail-closed choice for unscanned images is itself a security decision.
 
@@ -343,7 +343,7 @@ Also keep in mind how admission policies and webhooks are processed in Kubernete
 > This also means if there are any misconfigurations that prevent the pod from being admitted, the image gate will not be called at all as the request will be rejected before it reaches the webhook. The image gate is not a replacement for misconfiguration policies, it is an additional control point.
 {: .prompt-warning}
 
-Below is an example of a deployment blocked by the image gate because no scan results were available for the image. The output also shows the `ValidatingAdmissionPolicy` coming from my defined [misconfiguration policies](https://pisinger.github.io/posts/defender-for-containers-blocking-kubernetes-misconfigurations-vap/), but the relevant part here is the last 3 lines: the webhook-based admission decision on the image, the violation reason, and the rule that produced it. Note also the `ratify` user agent — the component that resolves the image digest and retrieves the findings artifact.
+Below is an example of a deployment blocked by the image gate because no scan results were available for the image. The output also shows the `ValidatingAdmissionPolicy` coming from my defined [misconfiguration policies](https://pisinger.github.io/blog/posts/defender-for-containers-blocking-kubernetes-misconfigurations-vap/), but the relevant part here is the last 3 lines: the webhook-based admission decision on the image, the violation reason, and the rule that produced it. Note also the `ratify` user agent — the component that resolves the image digest and retrieves the findings artifact.
 
 ```shell
 kubectl run ps-http-echo --image "<myregistry>.azurecr.io/ps-http-echo-py:v2" -n 1other
@@ -360,7 +360,7 @@ Verifier rule name: ps-block-medium-to-critical-images-in-specific-ns
 
 Defender surfaces admission activity in the portal under `Environment → Security Rules → Admission Monitoring`.
 
-![img-description](/assets/img/posts/defender-for-containers-gated-deployment-blocking-vulnerable-images/policy-gate-monitoring.png)
+![img-description]({{ '/assets/img/posts/defender-for-containers-gated-deployment-blocking-vulnerable-images/policy-gate-monitoring.png' | relative_url }})
 
 Additionally you can also query it directly via Defender Advanced Hunting and the `CloudPolicyEnforcementEvents` and `CloudAuditEvents` tables. 
 
