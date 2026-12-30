@@ -7,7 +7,7 @@ tags: [azure, ai-gateway, kql, sentinel, application-insights, opentelemetry, mc
 render_with_liquid: false
 ---
 
-In the [previous post]({{ '/posts/foundry-agent-mcp-tools-azure-ai-gateway-agent-365/' | relative_url }}) I put Azure AI Gateway in front of my phishing triage agent's MCP server, routed its model calls through it and governed the tools from the M365 admin center. This follow-up is about the other side of that setup: where the telemetry lands, what a complete run looks like from agent to gateway to function, what the model calls cost, and why the caller's IP still does not show up.
+In the [previous post](/blog/posts/foundry-agent-mcp-tools-azure-ai-gateway-agent-365/) I put Azure AI Gateway in front of my phishing triage agent's MCP server, routed its model calls through it and governed the tools from the M365 admin center. This follow-up is about the other side of that setup: where the telemetry lands, what a complete run looks like from agent to gateway to function, what the model calls cost, and why the caller's IP still does not show up.
 
 Getting agent and tool traffic into Sentinel and Defender from one place - with each agent recognizable by name and every run traceable from model call to tool call - was a big reason I wanted a central gateway. The full-trace query is the part I was most interested in, so I’m keeping it here in the post. 
 
@@ -132,7 +132,7 @@ The query combines these parts of the run:
 
 ### Sample output: one run, all in one place
 
-![Sample output of one run, all in one place]({{ '/assets/img/posts/azure-ai-gateway-telemetry-kql-hunting/ai-gateway-telemetry-kql-sample.png' | relative_url }})
+![Sample output of one run, all in one place](/blog/assets/img/posts/azure-ai-gateway-telemetry-kql-hunting/ai-gateway-telemetry-kql-sample.png)
 
 Read top to bottom, the agent asks the model through the gateway, the model requests `investigate_email`, the gateway forwards it, and the function calls Graph before returning its result to the model. Two more tool calls follow. The function request, gateway span and agent tool execution can be followed together; the outgoing Graph calls appear as `AppTraces` in this Python function because its SDK logs them as lines rather than dependency spans. Gateway log records arrive after their spans because the log is written when the request completes.
 
@@ -176,7 +176,7 @@ Application Insights is workspace-based. Its data is stored in the linked Log An
 
 The diagram shows where each stream lands and which parts a diagnostic setting can copy to Sentinel:
 
-![Telemetry flow from Azure AI Gateway, the Foundry agent and MCP function through Application Insights to the linked workspace and Sentinel]({{ '/assets/img/posts/azure-ai-gateway-telemetry-kql-hunting/telemetry-tables.svg' | relative_url }})
+![Telemetry flow from Azure AI Gateway, the Foundry agent and MCP function through Application Insights to the linked workspace and Sentinel](/blog/assets/img/posts/azure-ai-gateway-telemetry-kql-hunting/telemetry-tables.svg)
 _From the source resource through Application Insights to its linked workspace. Diagnostic settings copy selected `App*` tables, but not the gateway's OTLP tables._
 
 The names look deceptively similar between the Application Insights view and workspace table. This is the mapping I had to keep straight while building and troubleshooting the query:

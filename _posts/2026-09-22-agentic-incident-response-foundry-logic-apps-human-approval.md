@@ -11,12 +11,12 @@ If you work with Microsoft Sentinel and Defender, you probably already have resp
 
 The setup itself was super straightforward and much more simpler than you may expect. The use case I see is an **autonomous agent** started by a Foundry routine, an external scheduler, or a SOAR playbook. I attached the Microsoft Sentinel data exploration MCP server and 2 Logic App MCP servers to the same agent. Sentinel handles investigation; Logic Apps handles response and human approval. Of course, the same design principle could also apply to interactive agent scenarios.
 
-![Autonomous Foundry agent connected to Sentinel and two Logic App MCP servers]({{ '/assets/img/posts/agentic-incident-response-foundry-logic-apps-human-approval/agentic-incident-response-foundry-logic-apps-linkedin.png' | relative_url }})
+![Autonomous Foundry agent connected to Sentinel and two Logic App MCP servers](/blog/assets/img/posts/agentic-incident-response-foundry-logic-apps-human-approval/agentic-incident-response-foundry-logic-apps-linkedin.png)
 *The full path: an autonomous agent investigates through Sentinel MCP and calls response workflows through Logic Apps MCP.*
 
 Even while the above shows 2 Logic App MCP servers, that is still **one Standard Logic App** deployment. It can host multiple workflows as usual, expose them as MCP tools, and group those tools into several MCP servers. In my lab, the incident and device servers share one Logic App resource. Microsoft documents [multiple MCP server groups in one Standard Logic App](https://learn.microsoft.com/en-us/azure/logic-apps/create-model-context-protocol-server-standard).
 
-![Two MCP servers and their workflow tools in one Standard Logic App]({{ '/assets/img/posts/agentic-incident-response-foundry-logic-apps-human-approval/logic-app-mcp-servers.png' | relative_url }})
+![Two MCP servers and their workflow tools in one Standard Logic App](/blog/assets/img/posts/agentic-incident-response-foundry-logic-apps-human-approval/logic-app-mcp-servers.png)
 *My Standard Logic App hosts both `defenderDeviceResponse` and `sentinelResponse`.*
 
 > Microsoft currently documents the Standard Logic Apps MCP server feature as **preview** as of 2026-09. I would recheck the setup requirements before promoting this workflow into a production response path. <https://learn.microsoft.com/en-us/azure/logic-apps/create-model-context-protocol-server-standard>
@@ -113,7 +113,7 @@ The [Standard Logic Apps MCP guide](https://learn.microsoft.com/en-us/azure/logi
 > The important thing is that MCP servers in Logic Apps requires HTTP trigger actions to receive requests from the agent. Without an HTTP trigger, the Logic App cannot act as an MCP server and you cannot transition exsiting workflow into MCP tools.
 {: .prompt-warning}
 
-![Registering a Sentinel response MCP server with connector actions]({{ '/assets/img/posts/agentic-incident-response-foundry-logic-apps-human-approval/logic-app-mcp-server-overview-sentinel-responses.png' | relative_url }})
+![Registering a Sentinel response MCP server with connector actions](/blog/assets/img/posts/agentic-incident-response-foundry-logic-apps-human-approval/logic-app-mcp-server-overview-sentinel-responses.png)
 *The registration screen lets me select Sentinel connector actions and describe the tools exposed to the agent.*
 
 The basic path is short:
@@ -124,7 +124,7 @@ The basic path is short:
 4. Secure the MCP server, copy its endpoint from the Logic App, and add it to the Foundry agent as a custom MCP tool.
 5. Allow list the MCP tools this agent may call, configure Foundry approval for those tool calls, and give the agent instructions for when a Logic App approval is required and what it must report afterward. Then test each tool with a harmless incident or lab device before trying an end-to-end prompt.
 
-![Foundry agent showing Sentinel exploration and both Logic App MCP tools]({{ '/assets/img/posts/agentic-incident-response-foundry-logic-apps-human-approval/foundry-agent-retrieve-logic-app-tools.png' | relative_url }})
+![Foundry agent showing Sentinel exploration and both Logic App MCP tools](/blog/assets/img/posts/agentic-incident-response-foundry-logic-apps-human-approval/foundry-agent-retrieve-logic-app-tools.png)
 *The same agent can discover Sentinel data exploration tools and both Logic App response tool groups.*
 
 The MCP endpoints served by the Logic App may look like below:
@@ -143,7 +143,7 @@ There are [two distinct Microsoft Entra authentication options in Foundry](https
 - **Agent identity** (`agentic-identity`): This is the preferred option when you need per-agent permissions and auditability. New-model agents receive a unique identity when they are created, while legacy agents still require the use of the shared project identity.
 - **Project managed identity** (`project-managed-identity`): Use this when multiple agents should share a common identity, when the target service specifically requires a managed identity, or when agent identity authentication is not supported. The project's managed identity must be granted the necessary permissions.
 
-![Choosing agent identity or project managed identity for MCP authentication in Microsoft Foundry]({{ '/assets/img/posts/agentic-incident-response-foundry-logic-apps-human-approval/foundry-agent-identity-or-project-identity-for-mcp-auth.png' | relative_url }})
+![Choosing agent identity or project managed identity for MCP authentication in Microsoft Foundry](/blog/assets/img/posts/agentic-incident-response-foundry-logic-apps-human-approval/foundry-agent-identity-or-project-identity-for-mcp-auth.png)
 *The MCP connection authentication setting lets me choose between the agent identity and the project managed identity.*
 
 In this approval design I keep three identities separate:
@@ -182,7 +182,7 @@ Then remember the HTTP request trigger requirement. The portal-created connector
 > Reminder: Only HTTP based Logic App workflows are MCP compatible.
 {: .prompt-warning}
 
-![Logic App workflow with an HTTP Request trigger and described JSON inputs]({{ '/assets/img/posts/agentic-incident-response-foundry-logic-apps-human-approval/logic-app-workflow-with-http-trigger-and-json-schema-to-describe-tools.png' | relative_url }})
+![Logic App workflow with an HTTP Request trigger and described JSON inputs](/blog/assets/img/posts/agentic-incident-response-foundry-logic-apps-human-approval/logic-app-workflow-with-http-trigger-and-json-schema-to-describe-tools.png)
 *The Request schema gives the comment tool an incident ARM ID and message, with descriptions the agent can use.*
 
 With the tools attached, the agent chooses among them based on their descriptions and its instructions. Now it's up to you to provide the right guidance, context and constraints so the agent uses them correctly. For anything high-impact, back that up with approval inside the Logic App, since instructions guide the agent but only the workflow enforces.
@@ -241,10 +241,10 @@ A [long-running hosted agent](https://learn.microsoft.com/en-us/azure/foundry/ag
 
 In my workflow design, I simply moved an HTTP **Response** action *before* the actual approval step. The agent hears that its request was accepted for review, and the workflow continues. An explicit condition must send only **Approve** to the Defender action; a rejection ends without changing the device. Microsoft shows that [condition after an approval email](https://learn.microsoft.com/en-us/azure/logic-apps/tutorial-process-mailing-list-subscriptions-workflow#add-an-action-to-check-approval-response) in its Logic Apps tutorial.
 
-![Unisolate workflow with early response, approval email, and Defender action]({{ '/assets/img/posts/agentic-incident-response-foundry-logic-apps-human-approval/logic-app-workflow-unisolate-action-with-HITL.png' | relative_url }})
+![Unisolate workflow with early response, approval email, and Defender action](/blog/assets/img/posts/agentic-incident-response-foundry-logic-apps-human-approval/logic-app-workflow-unisolate-action-with-HITL.png)
 *This screenshot shows the workflow sequence and the input schema. It does not show an approval-result condition; add one before the unisolate action.*
 
-![Early HTTP response telling the agent that unisolate approval is pending]({{ '/assets/img/posts/agentic-incident-response-foundry-logic-apps-human-approval/logic-app-workflow-immediate-response-back-to-agent-in-HITL-scenarios.png' | relative_url }})
+![Early HTTP response telling the agent that unisolate approval is pending](/blog/assets/img/posts/agentic-incident-response-foundry-logic-apps-human-approval/logic-app-workflow-immediate-response-back-to-agent-in-HITL-scenarios.png)
 *The first Response returns "awaiting approval" immediately, while the Logic App continues to the human review.*
 
 ```text

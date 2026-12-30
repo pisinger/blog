@@ -37,16 +37,16 @@ Requirements:
 
 See below for example results including the RecvBytes from the response flows in VNet integration scenarios:
 
-![img-description]({{ '/assets/img/posts/detection-of-malicious-outbound-connections-with-dns-mapping/example-apps.png' | relative_url }})
+![img-description](/blog/assets/img/posts/detection-of-malicious-outbound-connections-with-dns-mapping/example-apps.png)
 serverless app connections when using vnet integration (egress routing)
 
-![img-description]({{ '/assets/img/posts/detection-of-malicious-outbound-connections-with-dns-mapping/example-vms.png' | relative_url }})
+![img-description](/blog/assets/img/posts/detection-of-malicious-outbound-connections-with-dns-mapping/example-vms.png)
 vm connections when using vnet integration (egress routing)
 
-![img-description]({{ '/assets/img/posts/detection-of-malicious-outbound-connections-with-dns-mapping/example-aks.png' | relative_url }})
+![img-description](/blog/assets/img/posts/detection-of-malicious-outbound-connections-with-dns-mapping/example-aks.png)
 aks connections using direct egress routing through aks vnet
 
-![img-description]({{ '/assets/img/posts/detection-of-malicious-outbound-connections-with-dns-mapping/example-received-bytes-vnet-integration.png' | relative_url }})
+![img-description](/blog/assets/img/posts/detection-of-malicious-outbound-connections-with-dns-mapping/example-received-bytes-vnet-integration.png)
 received bytes in vnet integration scenarios (egress routing)
 
 ## Detailed Description of the Kusto Query

@@ -101,7 +101,7 @@ Managed Run Command uses a separate write permission; its [feature-specific acce
 
 See below example result when running above query in Defender Advanced Hunting:
 
-![img-description]({{ '/assets/img/posts/retrieve-azure-vm-run-commands-via-defender/example-run-command-query.png' | relative_url }})
+![img-description](/blog/assets/img/posts/retrieve-azure-vm-run-commands-via-defender/example-run-command-query.png)
 Run Command activity on Azure VM via Defender AH
 
 ## ▶️Azure VM Run Command

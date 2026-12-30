@@ -17,9 +17,9 @@ I find the most useful way to understand it is to keep those objects separate. T
 > An agent's access can sit on its **agent identity**, on its paired **agent user**, or on both, across four layers: API permissions, Entra roles and groups, Azure RBAC, and Defender URBAC. Check both principals in every layer. In my test tenant one agent held everything on its identity and another held everything on its agent user, so checking only the service principal would have missed it. Conditional Access can block an agent's access to target resources such as Microsoft Graph or Azure Resource Manager, and it has gaps for agent users and blueprints.
 {: .prompt-tip}
 
-![Check agent permissions via API in five steps: inventory, pair, four layers, Conditional Access, report]({{ '/assets/img/posts/entra-agent-id-auditing-agent-access-across-identities/microsoft-entra-agent-identities-audit-workflow.svg' | relative_url }})
+![Check agent permissions via API in five steps: inventory, pair, four layers, Conditional Access, report](/blog/assets/img/posts/entra-agent-id-auditing-agent-access-across-identities/microsoft-entra-agent-identities-audit-workflow.svg)
 
-![Microsoft Entra Agent ID object relationships]({{ '/assets/img/posts/entra-agent-id-auditing-agent-access-across-identities/microsoft-entra-agent-identities-blueprints-agent-users.svg' | relative_url }})
+![Microsoft Entra Agent ID object relationships](/blog/assets/img/posts/entra-agent-id-auditing-agent-access-across-identities/microsoft-entra-agent-identities-blueprints-agent-users.svg)
 
 ## 🧩 The four objects and their relationships
 
@@ -167,7 +167,7 @@ The documented least privilege for listing agent users is `User.ReadBasic.All`, 
 
 The first pass should ask what access is assigned to the agent identity. App role assignments, delegated grants, group membership, and Entra directory roles are separate views. Also inspect inherited permissions from the blueprint: an identity's direct assignments do not show the complete effective permission picture.
 
-![Access layers of an agent identity and its agent user: API permissions, Entra roles and groups, Azure RBAC, and Defender URBAC]({{ '/assets/img/posts/entra-agent-id-auditing-agent-access-across-identities/microsoft-entra-agent-identities-access-layers.svg' | relative_url }})
+![Access layers of an agent identity and its agent user: API permissions, Entra roles and groups, Azure RBAC, and Defender URBAC](/blog/assets/img/posts/entra-agent-id-auditing-agent-access-across-identities/microsoft-entra-agent-identities-access-layers.svg)
 
 An agent can hold access across four layers, but the checks differ by principal. App-role assignments, groups, Entra roles, and Azure RBAC may apply to either the agent identity or its agent user. Delegated permission grants are checked on the agent identity as the OAuth client; inherited blueprint permissions are a separate source.
 
@@ -457,7 +457,7 @@ Review who controls each blueprint, how its credentials are protected, and what 
 
 Conditional Access runs when Entra issues or refreshes a token. It decides whether an agent gets a token for a **target resource**; it does not read the agent's roles. Agent policies can target Microsoft Graph and any resource that has an enterprise application in your tenant, and **All resources** covers everything Entra protects. For Azure management, Microsoft documents the *Windows Azure Service Management API* target as covering Azure Resource Manager. See Microsoft's [Conditional Access for agents](https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id) and [agent targeting guidance](https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-target-agent-identities).
 
-![Conditional Access policy types for agents: one policy per token subject, with targets, conditions and grant controls]({{ '/assets/img/posts/entra-agent-id-auditing-agent-access-across-identities/microsoft-entra-agent-identities-conditional-access.svg' | relative_url }})
+![Conditional Access policy types for agents: one policy per token subject, with targets, conditions and grant controls](/blog/assets/img/posts/entra-agent-id-auditing-agent-access-across-identities/microsoft-entra-agent-identities-conditional-access.svg)
 
 **Where the token fits.** Conditional Access is the gate before the token is issued. If it allows the request, Entra issues a token whose claims reflect the agent's access at that moment: `roles` for application permissions, `scp` for delegated scopes, and group membership. The resource then validates the token and makes its own authorization decision from those claims. Azure RBAC works differently: the Azure Resource Manager token carries identity and group membership, and Azure Resource Manager looks up the role assignments itself when each request arrives. Two practical effects follow. A change that is expressed as a claim (an app role, a group) reaches the resource only when the agent gets a new token, and an access token lives 60 to 90 minutes by default. An Azure role assignment change can take up to 10 minutes to apply.
 

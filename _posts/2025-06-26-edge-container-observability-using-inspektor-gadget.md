@@ -211,7 +211,7 @@ kubectl delete ds ig -n gadget
 
 To verify that the DaemonSet with the multi gadget is running and properly collecting logs, you may want to use k9s <https://github.com/derailed/k9s>
 
-![img-description]({{ '/assets/img/posts/edge-container-observability-using-inspektor-gadget/k9s-running-ig-containers-with-gadgets.png' | relative_url }})
+![img-description](/blog/assets/img/posts/edge-container-observability-using-inspektor-gadget/k9s-running-ig-containers-with-gadgets.png)
 
 ## 🔍 Hunting across the collected signals
 

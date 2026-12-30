@@ -25,7 +25,7 @@ There is no single agent activity table. This map covers the tables I queried in
 > **Reading "no agent rows":** The table was present or queried but returned no agent-related rows in that test. It does not mean the table is empty everywhere or that the activity cannot be recorded elsewhere.
 {: .prompt-info}
 
-![Map of the tables used to hunt Microsoft Entra agent activity]({{ '/assets/img/posts/microsoft-entra-agent-activity-hunting-via-defender/defender-agent-hunting-where-to-look.svg' | relative_url }})
+![Map of the tables used to hunt Microsoft Entra agent activity](/blog/assets/img/posts/microsoft-entra-agent-activity-hunting-via-defender/defender-agent-hunting-where-to-look.svg)
 
 | Table | Source | What it can show | Test and access notes |
 |---|---|---|---|

@@ -7,14 +7,14 @@ tags: [azure, ai-gateway, api-management, agent-365, foundry, mcp, ai-agents, go
 render_with_liquid: false
 ---
 
-Most agents that use MCP tools call their MCP servers directly. It works, but nothing sits in between: no central place to switch off a single tool, no inventory an M365 admin can see, and the only logs are whatever each server writes. With **Microsoft Agent 365** now able to discover and govern MCP servers behind **Azure AI Gateway**, that missing layer finally exists. I wanted to see it end to end: deploy the gateway, move an existing Foundry agent and its MCP server onto it, block tools from the M365 admin center - and find out how much that block is actually worth. The gateway's telemetry beyond governance - tool calls, tokens, cost and the missing client IP - got its own post: [Hunting Azure AI Gateway Telemetry]({{ '/posts/azure-ai-gateway-telemetry-kql-hunting/' | relative_url }}).
+Most agents that use MCP tools call their MCP servers directly. It works, but nothing sits in between: no central place to switch off a single tool, no inventory an M365 admin can see, and the only logs are whatever each server writes. With **Microsoft Agent 365** now able to discover and govern MCP servers behind **Azure AI Gateway**, that missing layer finally exists. I wanted to see it end to end: deploy the gateway, move an existing Foundry agent and its MCP server onto it, block tools from the M365 admin center - and find out how much that block is actually worth. The gateway's telemetry beyond governance - tool calls, tokens, cost and the missing client IP - got its own post: [Hunting Azure AI Gateway Telemetry](/blog/posts/azure-ai-gateway-telemetry-kql-hunting/).
 
 > I've been waiting for this for a while. Every new agent, model deployment and MCP server comes with its own auth and its own logs - if any. For Sentinel and Defender, that means collecting telemetry workload by workload. A central gateway for models *and* tools is what I always wanted: one place to enforce, one place to switch things off, one log stream to bring in - with agents told apart by name and a run traceable from model call to tool call and back. And I want that control to reach **Microsoft 365**: the gateway's MCP servers and tools in the M365 admin center through Agent 365, right next to the agents, so an admin can switch off a single tool without opening the Azure portal. For me, that's the key change from the AI capabilities in API Management to the dedicated AI Gateway. So I wanted to see how far AI Gateway gets there - and where it doesn't (yet).
 {: .prompt-info}
 
 My sample is a Foundry agent with one MCP tool - an Azure Function wrapping Defender XDR, Graph and Defender TI lookups - but the steps are the same for any agent calling MCP tools - including the two auth details that cost me the most time.
 
-![img-description]({{ '/assets/img/posts/foundry-agent-mcp-tools-azure-ai-gateway-agent-365/gateway-before-after.svg' | relative_url }})
+![img-description](/blog/assets/img/posts/foundry-agent-mcp-tools-azure-ai-gateway-agent-365/gateway-before-after.svg)
 _Before and after: tool calls and model calls both go through the gateway, each hop with its own credential. Agent 365 writes its blocks into the gateway, and the traces land next to the function's in Application Insights - and from there in Sentinel._
 
 ## 🧭 AI Gateway vs. API Management - Which One Agent 365 Wants
@@ -192,7 +192,7 @@ curl -s "$EP/agents/phishing-triage?api-version=v1" -H "Authorization: Bearer $T
 > Foundry caches connection credentials for about two minutes. If a freshly created or rotated key doesn't seem to work, wait before you start debugging headers.
 {: .prompt-tip}
 
-A read-only test run against version 7 - "list recent user-reported emails, recent submissions, and check the TI reputation of a host" - completed with three `mcp_call` items and no errors. That's the run you'll see in the [telemetry post]({{ '/posts/azure-ai-gateway-telemetry-kql-otelspans-tokens-client-ip/' | relative_url }}).
+A read-only test run against version 7 - "list recent user-reported emails, recent submissions, and check the TI reputation of a host" - completed with three `mcp_call` items and no errors. That's the run you'll see in the [telemetry post](/blog/posts/azure-ai-gateway-telemetry-kql-hunting/).
 
 ## 🎛️ Enabling Gateway Discovery in the M365 Admin Center
 
@@ -218,7 +218,7 @@ az role assignment list --all --include-inherited \
 
 My first assumption was that the MCP server itself had to change. It doesn't - the function keeps serving its twelve tools. Agent 365 reads the **allow list on the gateway's MCP server**, not the backend's `tools/list`:
 
-![img-description]({{ '/assets/img/posts/foundry-agent-mcp-tools-azure-ai-gateway-agent-365/per-tool-blocking.svg' | relative_url }})
+![img-description](/blog/assets/img/posts/foundry-agent-mcp-tools-azure-ai-gateway-agent-365/per-tool-blocking.svg)
 _① The gateway owner sets a static allow list, ② Agent 365 reads it from the gateway configuration, ③ the M365 admin toggles a tool off, ④ Agent 365 adds the tool to the server's `blockList`, ⑤ the agent gets `isError` back and the function never sees the call._
 
 Without that list, the **Tools** tab says *"This server doesn't support tool discovery"* and only the server-level block remains. To set it:
@@ -228,10 +228,10 @@ Without that list, the **Tools** tab says *"This server doesn't support tool dis
 3. **Allowed tool name patterns** → **Add pattern** once per tool, with the **exact** tool name. **Save**.
 4. In the admin center: **Agents** → **Tools** → **Registry** → **MCP servers** → server → **Tools** tab → toggle a tool off → **Save**.
 
-![Microsoft 365 admin center showing the MCP server's tools and their enable toggles]({{ '/assets/img/posts/foundry-agent-mcp-tools-azure-ai-gateway-agent-365/ai-gateway-block-tools-in-m365.png' | relative_url }})
+![Microsoft 365 admin center showing the MCP server's tools and their enable toggles](/blog/assets/img/posts/foundry-agent-mcp-tools-azure-ai-gateway-agent-365/ai-gateway-block-tools-in-m365.png)
 _The Agent 365 Tools tab lists the discovered MCP tools and lets an admin block individual tools._
 
-![Azure AI Gateway MCP server configuration showing exact tool name patterns in the allow list]({{ '/assets/img/posts/foundry-agent-mcp-tools-azure-ai-gateway-agent-365/ai-gateway-mcp-tool-names.png' | relative_url }})
+![Azure AI Gateway MCP server configuration showing exact tool name patterns in the allow list](/blog/assets/img/posts/foundry-agent-mcp-tools-azure-ai-gateway-agent-365/ai-gateway-mcp-tool-names.png)
 _The gateway's static allow list defines which tool names Agent 365 can discover and govern._
 
 > **One wildcard disables all tool toggles.** My first list had eleven exact names and one `list_*`. M365 kept saying the server doesn't support tool discovery. With the two exact names instead, the toggles appeared within minutes and blocking a single tool worked straight away. `*`, `?` or **Allow all tools** count as dynamic - check for them before you suspect the tool-level rollout Learn mentions.
@@ -329,7 +329,7 @@ The first row is my CLI unblock, three minutes after the tool block; the others 
 
 Agent 365 blocks are one kind of control. The gateway has its own policy engine on top: in `ai.gateway.azure.com`, **Policies** → **Add policy**, pick what the policy protects, set the values, review the scope, then check the effect under **Monitoring**. Policies are managed in the gateway, never in Foundry.
 
-![Azure AI Gateway policy type selection screen]({{ '/assets/img/posts/foundry-agent-mcp-tools-azure-ai-gateway-agent-365/ai-gateway-policies.png' | relative_url }})
+![Azure AI Gateway policy type selection screen](/blog/assets/img/posts/foundry-agent-mcp-tools-azure-ai-gateway-agent-365/ai-gateway-policies.png)
 _The gateway policy picker includes tool threat protection alongside model rate and cost controls._
 
 What the Microsoft Learn pages currently confirm for AI Gateway:
@@ -386,7 +386,7 @@ The gateway logs showed `AuthorizationDenied` for the **Foundry project's manage
 | Foundry agent → AI Gateway  | Foundry project managed identity | `AI Gateway Models User`   | the gateway      |
 | AI Gateway → model          | Gateway managed identity         | `Foundry User`             | Foundry account  |
 
-The second comes with the model import; the first you assign yourself (`AI Gateway Tools User` would cover MCP servers, `AI Gateway User` both). Minutes later model calls showed up next to the tool calls - tokens and cost are in the [telemetry post]({{ '/posts/azure-ai-gateway-telemetry-kql-otelspans-tokens-client-ip/' | relative_url }}).
+The second comes with the model import; the first you assign yourself (`AI Gateway Tools User` would cover MCP servers, `AI Gateway User` both). Minutes later model calls showed up next to the tool calls - tokens and cost are in the [telemetry post](/blog/posts/azure-ai-gateway-telemetry-kql-hunting/).
 
 > Connected models (AI gateway / BYOM) currently don't support Foundry **Guardrails** - and in testing that also means an explicitly assigned agent guardrail. The agent runs, Prompt Shields doesn't screen user input at the agent boundary, and **Defender (Security for AI) creates no behaviors** - no `BehaviorPromptShieldJailbreakBlock` in `BehaviorInfo`, which the same prompts produce on the direct route. If the gateway backend is a Foundry deployment, its own Prompt Shields still blocks the prompt, but because the agent streams the model call, it returns HTTP 200 with `status: incomplete` instead of HTTP 400. A gateway alias to a model without a content filter leaves the agent unfiltered. Agent memory and Foundry IQ aren't supported either. For a security agent, put content safety on the backend deployment - or on an API Management gateway with the `llm-content-safety` policy - before switching. And the direct path still exists: any agent version that references the deployment by name bypasses the gateway - and gets the guardrail and Defender behaviors back - so routing model traffic is a per-version decision.
 > <https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway>
@@ -397,7 +397,7 @@ The second comes with the model import; the first you assign yourself (`AI Gatew
 
 ## 📡 Gateway Logs for Policies and Blocks
 
-AI Gateway doesn't support diagnostic settings; telemetry goes out through its **observability destination**. Mine points at the same Application Insights resource as the function app, so the gateway's records land in `OTelSpans` and `OTelLogs` of the workspace linked to it, under the role name `[api-management]/apim-gateway`. Run the queries there, or from Sentinel with `workspace("<linked-workspace-name>").` in front of the table. Everything beyond governance - tool-call analytics, the gateway-to-function trace, tokens, cost and the caller's IP - is in the follow-up post: [Hunting Azure AI Gateway Telemetry]({{ '/posts/azure-ai-gateway-telemetry-kql-otelspans-tokens-client-ip/' | relative_url }}).
+AI Gateway doesn't support diagnostic settings; telemetry goes out through its **observability destination**. Mine points at the same Application Insights resource as the function app, so the gateway's records land in `OTelSpans` and `OTelLogs` of the workspace linked to it, under the role name `[api-management]/apim-gateway`. Run the queries there, or from Sentinel with `workspace("<linked-workspace-name>").` in front of the table. Everything beyond governance - tool-call analytics, the gateway-to-function trace, tokens, cost and the caller's IP - is in the follow-up post: [Hunting Azure AI Gateway Telemetry](/blog/posts/azure-ai-gateway-telemetry-kql-hunting/).
 
 ### Denials - why a call stopped at the gateway
 
@@ -424,7 +424,7 @@ Denial                            | TraceId   | Denied | Tools                  
 
 The code is the *why*: `ToolNotAvailable` for an Agent 365 or gateway block list, `ToolEvaluationIdentityRequired` for tool threat protection without a user. Binned by `5m` per consumer, it's a ready-made detection - a burst of `ToolNotAvailable` is an agent repeatedly reaching for something it was cut off from, any `ToolEvaluationIdentityRequired` from an autonomous agent's key a policy placed where it can't work.
 
-Each active policy also leaves a `policy <type>` span with its configuration and consumer key - a record of what was active at the time, independent of what the portal shows today. The per-run view of attempted vs. executed tool calls is in the [telemetry post]({{ '/posts/azure-ai-gateway-telemetry-kql-otelspans-tokens-client-ip/' | relative_url }}).
+Each active policy also leaves a `policy <type>` span with its configuration and consumer key - a record of what was active at the time, independent of what the portal shows today. The per-run view of attempted vs. executed tool calls is in the [telemetry post](/blog/posts/azure-ai-gateway-telemetry-kql-hunting/).
 
 ### Blocked MCP servers
 
@@ -514,7 +514,7 @@ az rest -m get -u "$GW_ID/toolServers/<name>?$API" \
 - **Model traffic is routed per agent version** - and needs `AI Gateway Models User` for the project identity.
 - **Per-tool toggles need an exact-name allow list** - maintained on the gateway; one wildcard disables them.
 - **Agent 365 blocks can be overridden from Azure** - detection via `CloudAuditEvents`, prevention via RBAC.
-- **Telemetry has gaps** - no caller IP, no export of the gateway's tables via diagnostic settings; see the [telemetry post]({{ '/posts/azure-ai-gateway-telemetry-kql-otelspans-tokens-client-ip/' | relative_url }}).
+- **Telemetry has gaps** - no caller IP, no export of the gateway's tables via diagnostic settings; see the [telemetry post](/blog/posts/azure-ai-gateway-telemetry-kql-hunting/).
 
 Open on my side: what an infrastructure-as-code redeploy of the MCP server does to Agent 365 decisions - it writes the same `allowList`/`blockList` fields, so I'd expect it to wipe a block - and when the server block will match the documented `403`.
 

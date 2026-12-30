@@ -176,7 +176,7 @@ It even enumerated the shape of that context object - `activeTarget` (the active
 
 Below an example for a SSH session to troubleshoot a remote machine where the defender agent has stopped for some reason.
 
-![img-description]({{ '/assets/img/posts/intelligent-terminal-under-the-hood/ssh-session-mde-troubleshooting-example.png' | relative_url }})
+![img-description](/blog/assets/img/posts/intelligent-terminal-under-the-hood/ssh-session-mde-troubleshooting-example.png)
 
 I later came across the same shape from a different angle, when Defender AV blocked one of the commands and exposed the process command line behind the scenes. The interesting part was not the block itself, but the command that had been launched: `wtcli.exe` emitting a local terminal event with a JSON payload.
 
