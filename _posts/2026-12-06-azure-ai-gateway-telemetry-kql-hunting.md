@@ -132,7 +132,7 @@ The query combines these parts of the run:
 
 ### Sample output: one run, all in one place
 
-![Sample output of one run, all in one place](/blog/assets/img/posts/azure-ai-gateway-telemetry-kql-hunting/ai-gateway-telemetry-kql-sample.png)
+![Sample output of one run, all in one place](/img/posts/azure-ai-gateway-telemetry-kql-hunting/ai-gateway-telemetry-kql-sample.png)
 
 Read top to bottom, the agent asks the model through the gateway, the model requests `investigate_email`, the gateway forwards it, and the function calls Graph before returning its result to the model. Two more tool calls follow. The function request, gateway span and agent tool execution can be followed together; the outgoing Graph calls appear as `AppTraces` in this Python function because its SDK logs them as lines rather than dependency spans. Gateway log records arrive after their spans because the log is written when the request completes.
 
@@ -176,7 +176,7 @@ Application Insights is workspace-based. Its data is stored in the linked Log An
 
 The diagram shows where each stream lands and which parts a diagnostic setting can copy to Sentinel:
 
-![Telemetry flow from Azure AI Gateway, the Foundry agent and MCP function through Application Insights to the linked workspace and Sentinel](/blog/assets/img/posts/azure-ai-gateway-telemetry-kql-hunting/telemetry-tables.svg)
+![Telemetry flow from Azure AI Gateway, the Foundry agent and MCP function through Application Insights to the linked workspace and Sentinel](/img/posts/azure-ai-gateway-telemetry-kql-hunting/telemetry-tables.svg)
 _From the source resource through Application Insights to its linked workspace. Diagnostic settings copy selected `App*` tables, but not the gateway's OTLP tables._
 
 The names look deceptively similar between the Application Insights view and workspace table. This is the mapping I had to keep straight while building and troubleshooting the query:

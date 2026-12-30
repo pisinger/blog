@@ -14,7 +14,7 @@ Most agents that use MCP tools call their MCP servers directly. It works, but no
 
 My sample is a Foundry agent with one MCP tool - an Azure Function wrapping Defender XDR, Graph and Defender TI lookups - but the steps are the same for any agent calling MCP tools - including the two auth details that cost me the most time.
 
-![img-description](/blog/assets/img/posts/foundry-agent-mcp-tools-azure-ai-gateway-agent-365/gateway-before-after.svg)
+![img-description](/img/posts/foundry-agent-mcp-tools-azure-ai-gateway-agent-365/gateway-before-after.svg)
 _Before and after: tool calls and model calls both go through the gateway, each hop with its own credential. Agent 365 writes its blocks into the gateway, and the traces land next to the function's in Application Insights - and from there in Sentinel._
 
 ## 🧭 AI Gateway vs. API Management - Which One Agent 365 Wants
@@ -218,7 +218,7 @@ az role assignment list --all --include-inherited \
 
 My first assumption was that the MCP server itself had to change. It doesn't - the function keeps serving its twelve tools. Agent 365 reads the **allow list on the gateway's MCP server**, not the backend's `tools/list`:
 
-![img-description](/blog/assets/img/posts/foundry-agent-mcp-tools-azure-ai-gateway-agent-365/per-tool-blocking.svg)
+![img-description](/img/posts/foundry-agent-mcp-tools-azure-ai-gateway-agent-365/per-tool-blocking.svg)
 _① The gateway owner sets a static allow list, ② Agent 365 reads it from the gateway configuration, ③ the M365 admin toggles a tool off, ④ Agent 365 adds the tool to the server's `blockList`, ⑤ the agent gets `isError` back and the function never sees the call._
 
 Without that list, the **Tools** tab says *"This server doesn't support tool discovery"* and only the server-level block remains. To set it:
@@ -228,10 +228,10 @@ Without that list, the **Tools** tab says *"This server doesn't support tool dis
 3. **Allowed tool name patterns** → **Add pattern** once per tool, with the **exact** tool name. **Save**.
 4. In the admin center: **Agents** → **Tools** → **Registry** → **MCP servers** → server → **Tools** tab → toggle a tool off → **Save**.
 
-![Microsoft 365 admin center showing the MCP server's tools and their enable toggles](/blog/assets/img/posts/foundry-agent-mcp-tools-azure-ai-gateway-agent-365/ai-gateway-block-tools-in-m365.png)
+![Microsoft 365 admin center showing the MCP server's tools and their enable toggles](/img/posts/foundry-agent-mcp-tools-azure-ai-gateway-agent-365/ai-gateway-block-tools-in-m365.png)
 _The Agent 365 Tools tab lists the discovered MCP tools and lets an admin block individual tools._
 
-![Azure AI Gateway MCP server configuration showing exact tool name patterns in the allow list](/blog/assets/img/posts/foundry-agent-mcp-tools-azure-ai-gateway-agent-365/ai-gateway-mcp-tool-names.png)
+![Azure AI Gateway MCP server configuration showing exact tool name patterns in the allow list](/img/posts/foundry-agent-mcp-tools-azure-ai-gateway-agent-365/ai-gateway-mcp-tool-names.png)
 _The gateway's static allow list defines which tool names Agent 365 can discover and govern._
 
 > **One wildcard disables all tool toggles.** My first list had eleven exact names and one `list_*`. M365 kept saying the server doesn't support tool discovery. With the two exact names instead, the toggles appeared within minutes and blocking a single tool worked straight away. `*`, `?` or **Allow all tools** count as dynamic - check for them before you suspect the tool-level rollout Learn mentions.
@@ -329,7 +329,7 @@ The first row is my CLI unblock, three minutes after the tool block; the others 
 
 Agent 365 blocks are one kind of control. The gateway has its own policy engine on top: in `ai.gateway.azure.com`, **Policies** → **Add policy**, pick what the policy protects, set the values, review the scope, then check the effect under **Monitoring**. Policies are managed in the gateway, never in Foundry.
 
-![Azure AI Gateway policy type selection screen](/blog/assets/img/posts/foundry-agent-mcp-tools-azure-ai-gateway-agent-365/ai-gateway-policies.png)
+![Azure AI Gateway policy type selection screen](/img/posts/foundry-agent-mcp-tools-azure-ai-gateway-agent-365/ai-gateway-policies.png)
 _The gateway policy picker includes tool threat protection alongside model rate and cost controls._
 
 What the Microsoft Learn pages currently confirm for AI Gateway:

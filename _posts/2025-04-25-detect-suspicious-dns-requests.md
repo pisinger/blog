@@ -145,7 +145,7 @@ az monitor diagnostic-settings create --name $diagnosticSettingName --resource $
 
 After running the above commands, you can check the deployed resources in the Azure portal.
 
-![picture](/blog/assets/img/posts/detect-suspicious-dns-requests/dns-security-policy.png)
+![picture](/img/posts/detect-suspicious-dns-requests/dns-security-policy.png)
 
 Because we want to run our detection rule against the aggregated data instead against the built-in table, we can bring the DNSQuery table into basic tier to save costs.
 
@@ -191,7 +191,7 @@ DNSQueryLogs
 > Latest KQL query can be found in my [GitHub repository](https://github.com/pisinger/hunting/tree/main)
 {: .prompt-tip}
 
-![picture](/blog/assets/img/posts/detect-suspicious-dns-requests/sentinel-summary-rule-0.png)
+![picture](/img/posts/detect-suspicious-dns-requests/sentinel-summary-rule-0.png)
 
 ## Create Sentinel detection rule
 
@@ -270,9 +270,9 @@ ioc_query_match_parentdomain_only
 
 After creating the rule, you can further adjust as needed such as severity, rule logic or alert grouping.
 
-![picture](/blog/assets/img/posts/detect-suspicious-dns-requests/sentinel-analytics-rule-1.png)
+![picture](/img/posts/detect-suspicious-dns-requests/sentinel-analytics-rule-1.png)
 
-![picture](/blog/assets/img/posts/detect-suspicious-dns-requests/sentinel-analytics-rule-2.png)
+![picture](/img/posts/detect-suspicious-dns-requests/sentinel-analytics-rule-2.png)
 
 ## Finally test the detection rule
 
