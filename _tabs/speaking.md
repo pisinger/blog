@@ -71,7 +71,7 @@ I share practical security lessons through talks, demos, and workshops.
     </article>
   </li>
   <li class="speaking-item">
-    <time class="timeline-date" datetime="2026-09"><span>SEP</span>2026</time>
+    <time class="timeline-date" datetime="2026-09-16"><span>SEP</span>16<small>2026</small></time>
     <span class="timeline-track past-track" aria-hidden="true"><i class="timeline-dot"></i></span>
     <article class="timeline-card">
       <div class="timeline-kicker">Workplace Ninja Summit <span>· Baden, Switzerland</span></div>
