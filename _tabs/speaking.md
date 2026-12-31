@@ -69,7 +69,7 @@ I speak at conferences and community events about practical Microsoft security, 
     </article>
   </li>
   <li class="speaking-item">
-    <time class="timeline-date" datetime="2026-09-16"><span>SEP</span>16<small>2026</small></time>
+    <time class="timeline-date" datetime="2026-09-14"><span>SEP</span>14<small>2026</small></time>
     <span class="timeline-track past-track" aria-hidden="true"><i class="timeline-dot"></i></span>
     <article class="timeline-card">
       <div class="timeline-kicker">Workplace Ninja Summit <span>· Baden, Switzerland</span></div>
