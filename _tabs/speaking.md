@@ -9,7 +9,7 @@ I share practical security lessons through talks, demos, and workshops.
 
 <div class="speaking-profile">
   <a class="btn btn-primary" href="https://sessionize.com/pit-singert/" target="_blank" rel="noopener noreferrer"><i class="fas fa-user-tie" aria-hidden="true"></i> Sessionize profile</a>
-  <a class="btn btn-outline-primary" href="https://speakers.run.events/pit-singert" target="_blank" rel="noopener noreferrer"><i class="fas fa-microphone-lines" aria-hidden="true"></i> run.events profile</a>
+  <a class="btn btn-primary" href="https://speakers.run.events/pit-singert" target="_blank" rel="noopener noreferrer"><i class="fas fa-microphone-lines" aria-hidden="true"></i> run.events profile</a>
 </div>
 
 ## Upcoming
