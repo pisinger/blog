@@ -4,6 +4,13 @@ icon: fas fa-scale-balanced
 order: 11
 ---
 
+<nav class="language-switch d-flex gap-2 mb-3" aria-label="Choose language">
+  <a class="btn btn-sm btn-outline-primary" href="#english" lang="en" aria-label="Read the English version">EN</a>
+  <a class="btn btn-sm btn-outline-primary" href="#deutsch" lang="de" aria-label="Zur deutschen Version">DE</a>
+</nav>
+
+<span id="english"></span>
+
 ## Information pursuant to § 5 DDG
 
 **Pit Singert**  
@@ -39,6 +46,8 @@ Any scripts, queries, or configurations shared here are provided as-is — alway
 Details on how personal data is processed on this site — hosting, web analytics, contact by email, and your rights — are set out in the separate [Privacy Policy]({{ '/privacy/' | relative_url }}).
 
 ---
+
+<span id="deutsch"></span>
 
 ## Angaben gemäß § 5 DDG
 

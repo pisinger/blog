@@ -4,6 +4,13 @@ icon: fas fa-user-shield
 order: 12
 ---
 
+<nav class="language-switch d-flex gap-2 mb-3" aria-label="Choose language">
+  <a class="btn btn-sm btn-outline-primary" href="#english" lang="en" aria-label="Read the English version">EN</a>
+  <a class="btn btn-sm btn-outline-primary" href="#deutsch" lang="de" aria-label="Zur deutschen Version">DE</a>
+</nav>
+
+<span id="english"></span>
+
 > This privacy policy explains what personal data is processed when you visit this site, on what legal basis, and what rights you have. This is a personal blog; data processing is kept to the technical minimum.
 {: .prompt-tip }
 
@@ -72,6 +79,8 @@ Some processing is carried out on my behalf by service providers (GitHub, GoatCo
 You have the right to lodge a complaint with a data protection supervisory authority, in particular in the EU member state of your residence, place of work, or the place of the alleged infringement.
 
 ---
+
+<span id="deutsch"></span>
 
 > Diese Datenschutzerklärung informiert darüber, welche personenbezogenen Daten beim Besuch dieser Website verarbeitet werden, auf welcher Rechtsgrundlage dies geschieht und welche Rechte Ihnen zustehen. Es handelt sich um einen privaten Blog; die Datenverarbeitung ist auf das technisch notwendige Minimum beschränkt.
 {: .prompt-tip }

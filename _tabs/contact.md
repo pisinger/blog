@@ -95,9 +95,14 @@ order: 10
   html[data-mode="dark"] .contact-card .text-muted { color: var(--text-muted-color, #aeb9c9) !important; }
 </style>
 
-<section class="contact-hero" aria-labelledby="contact-title">
-  <div class="contact-tip">Practical cloud architecture, security, and automation for Microsoft-focused small businesses.</div>
-  <p class="text-uppercase small fw-bold text-primary mb-2">Cloud · Security · Automation</p>
+<nav class="language-switch d-flex gap-2 mb-3" aria-label="Choose language">
+  <a class="btn btn-sm btn-outline-primary" href="#english" lang="en" aria-label="Read the English version">EN</a>
+  <a class="btn btn-sm btn-outline-primary" href="#deutsch" lang="de" aria-label="Zur deutschen Version">DE</a>
+</nav>
+
+<section id="english" class="contact-hero" lang="en" aria-labelledby="contact-title">
+  <div class="contact-tip">Practical Microsoft cloud architecture and security for small businesses—from assessments and threat defense to automation and agentic solutions.</div>
+  <p class="text-uppercase small fw-bold text-primary mb-2">Cloud · Security · Defending · Agentic · Assessments</p>
   <h2 id="contact-title">Make confident cloud and security decisions.</h2>
   <p class="text-muted">I help Microsoft-focused businesses turn complex Azure and security challenges into practical, secure next steps — from an architecture review to a working proof of concept.</p>
   <p class="contact-availability">Limited availability for selected projects and collaborations</p>
@@ -141,9 +146,9 @@ order: 10
 
 <hr class="my-5">
 
-<section lang="de" aria-labelledby="contact-title-de">
-  <div class="contact-tip">Praktische Cloud-Architektur, Security und Automatisierung für Microsoft-orientierte kleine Unternehmen.</div>
-  <p class="text-uppercase small fw-bold text-primary mb-2">Cloud · Security · Automatisierung</p>
+<section id="deutsch" lang="de" aria-labelledby="contact-title-de">
+  <div class="contact-tip">Praktische Microsoft-Cloud-Architektur und Security für kleine Unternehmen — von Assessments und Threat Defense bis zu Automatisierung und agentischen Lösungen.</div>
+  <p class="text-uppercase small fw-bold text-primary mb-2">Cloud · Security · Defending · Agentic · Assessments</p>
   <h2 id="contact-title-de">Sichere Entscheidungen für Cloud und Security treffen.</h2>
   <p>Ich unterstütze Microsoft-orientierte Unternehmen dabei, komplexe Azure- und Security-Herausforderungen in praktikable nächste Schritte zu übersetzen — von der Architekturprüfung bis zum Proof of Concept.</p>
   <p class="text-muted"><strong>DE</strong> Muttersprache · <strong>EN</strong> fließend — schreiben Sie gerne in der Sprache, die für Sie am angenehmsten ist.</p>
