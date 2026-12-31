@@ -3,9 +3,7 @@ icon: fas fa-microphone-lines
 order: 8
 ---
 
-Microsoft security · AI workload protection · agentic SOC
-
-I share practical security lessons through talks, demos, and workshops.
+I speak at conferences and community events about practical Microsoft security, with a focus on hands-on sessions and shareable demo artifacts attendees can explore and reuse.
 
 <div class="speaking-profile">
   <a class="btn btn-primary" href="https://sessionize.com/pit-singert/" target="_blank" rel="noopener noreferrer"><i class="fas fa-user-tie" aria-hidden="true"></i> Sessionize profile</a>
