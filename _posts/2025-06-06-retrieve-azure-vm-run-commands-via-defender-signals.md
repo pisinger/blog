@@ -12,7 +12,7 @@ Hi there! I was recently asked whether it's possible to retrieve details about t
 
 > The most obvious option would be to use PowerShell Transcription logging on Windows together with **Azure Monitor** to ingest the logs. However, I wanted to investigate whether we could leverage Defender Endpoint telemetry instead to retrieve Run Command activity.
 {: .prompt-info}
-> Latest KQL query can be found in my [GitHub repo](https://github.com/pisinger/hunting/blob/main/defender-azure-vm-run-commands-hunting.kql).
+> Latest KQL query can be found in my [GitHub repo](https://github.com/pisinger/hunting/blob/main/endpoint/defender-azure-vm-run-commands-hunting.kql).
 {: .prompt-tip}
 
 ## 🔥 Update: why Run Command deserves attention again
@@ -207,7 +207,7 @@ Since I wanted to avoid manually ingesting logs from individual VMs, I turned to
 
 To identify **Action and Managed Run Command** executions via Defender, you can use the following KQL query. It searches for relevant extension and endpoint events across Windows and Linux environments. I have tested it with both modalities. While Windows coverage may be partial, Linux systems often provide full script visibility — at least in the scenarios I tested 🙃. Diagnostic Run Command is a separate feature and is not covered by this validation.
 
-> Latest KQL query can be found in my [GitHub repo](https://github.com/pisinger/hunting/blob/main/defender-azure-vm-run-commands-hunting.kql).
+> Latest KQL query can be found in my [GitHub repo](https://github.com/pisinger/hunting/blob/main/endpoint/defender-azure-vm-run-commands-hunting.kql).
 {: .prompt-tip}
 
 ```kql
