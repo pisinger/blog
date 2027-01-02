@@ -11,7 +11,7 @@ In the [previous post](/blog/posts/foundry-agent-mcp-tools-azure-ai-gateway-agen
 
 Getting agent and tool traffic into Sentinel and Defender from one place - with each agent recognizable by name and every run traceable from model call to tool call - was a big reason I wanted a central gateway. The full-trace query is the part I was most interested in, so I’m keeping it here in the post. 
 
-> The supporting KQL for individual tool, failure, cost and content hunts is in [ai-gateway-agent-hunting.md](https://github.com/pisinger/scripts-lib/blob/main/agentic/ai-gateway-agent-hunting.md).
+> The supporting KQL for individual tool, failure, cost and content hunts is in [ai-gateway-agent-activity.md](https://github.com/pisinger/hunting/blob/main/ai-gateway-agent-activity/.ai-gateway-agent-activity.md).
 {: .prompt-tip}
 
 ## 🧵 Agent Runs, End to End
@@ -260,7 +260,7 @@ That extra content table also has an ingestion path of its own: a diagnostic set
 
 ## 🔎 What the supporting hunts show
 
-The query set in [ai-gateway-agent-hunting.md](https://github.com/pisinger/scripts-lib/blob/main/agentic/ai-gateway-agent-hunting.md) includes the KQL for these views. They help put the full trace in context without repeating every query in the post.
+The query set in [ai-gateway-agent-activity.md](https://github.com/pisinger/hunting/blob/main/ai-gateway-agent-activity/.ai-gateway-agent-activity.md) includes the KQL for these views. They help put the full trace in context without repeating every query in the post.
 
 A small baseline shows which tools were used, how many agent runs called them and their normal latency in this sample:
 
@@ -332,5 +332,5 @@ For this setup, identity is more useful than IP. Entra-authenticated requests ca
 
 AI Gateway gives me MCP-aware spans, a trace ID spanning the agent and backend, caller identity in gateway logs and estimated model cost per call. The main operational catches are that its OTLP tables do not flow through Application Insights diagnostic settings, its logs do not show the caller IP in my tests, and tracing can retain sensitive prompts and tool results. 
 
-> The [ai-gateway-agent-hunting.md reference](https://github.com/pisinger/scripts-lib/blob/main/agentic/ai-gateway-agent-hunting.md) has the supporting KQL queries; the full run query stays in this post.
+> The [ai-gateway-agent-activity.md reference](https://github.com/pisinger/hunting/blob/main/ai-gateway-agent-activity/.ai-gateway-agent-activity.md) has the supporting KQL queries; the full run query stays in this post.
 {: .prompt-tip}

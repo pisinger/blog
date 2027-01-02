@@ -23,7 +23,7 @@ Honestly, I did not expect to find the KQL at all. I knew full query text from t
 
 The permissions granted during agent setup also tell you where else to look: Defender unified RBAC for the agent user, and regular Microsoft Graph application permissions and Azure roles for the agent identity. 
 
-> All queries in this post, plus a few more, with generalized sample results, are in the [Perception agent hunting query pack](https://github.com/pisinger/hunting/blob/main/perception-agent-hunting.md).
+> All queries in this post, plus a few more, with generalized sample results, are in the [Perception agent hunting query pack](https://github.com/pisinger/hunting/blob/main/perception-agent-activity/.perception-agent-activity.md).
 {: .prompt-tip}
 
 ## 🧭 Where agent hunting is recorded
@@ -132,7 +132,7 @@ Threat Intelligence Agent    | 5    | 5               | 3          | 14.9
 
 `DistinctQueries` close to `Runs` means an agent writes a new query almost every time rather than replaying a fixed set. The Posture Prioritization Agent repeats more of its queries (120 runs, 87 distinct), which fits the expectation that some queries come from fixed instructions. That variety is what made reading the queries worthwhile.
 
-> **Perception does not bypass the usual API limits.** Its hunting goes through the same Graph endpoint, `security/runHuntingQuery`, so the [Advanced Hunting API quotas](https://learn.microsoft.com/graph/api/resources/security-api-overview?view=graph-rest-1.0#quotas-and-resource-allocation) apply: at least 45 calls per minute per tenant, plus a CPU allocation based on tenant size. In my tenant, 104 of 761 agent runs (14%) failed with HTTP 429, 90 of them from the Attack Investigation Agent. A throttled query can leave a gap in an investigation, so check `FailureReason` before you rely on the outcome. The query for that is in the [query pack](https://github.com/pisinger/hunting/blob/main/perception-agent-hunting.md#failed-hunting-runs-by-cause).
+> **Perception does not bypass the usual API limits.** Its hunting goes through the same Graph endpoint, `security/runHuntingQuery`, so the [Advanced Hunting API quotas](https://learn.microsoft.com/graph/api/resources/security-api-overview?view=graph-rest-1.0#quotas-and-resource-allocation) apply: at least 45 calls per minute per tenant, plus a CPU allocation based on tenant size. In my tenant, 104 of 761 agent runs (14%) failed with HTTP 429, 90 of them from the Attack Investigation Agent. A throttled query can leave a gap in an investigation, so check `FailureReason` before you rely on the outcome. The query for that is in the [query pack](https://github.com/pisinger/hunting/blob/main/perception-agent-activity/.perception-agent-activity.md#failed-hunting-runs-by-cause).
 {: .prompt-warning}
 
 ## 🔍 Tables per agent
@@ -404,12 +404,12 @@ SessionStart        | SessionId   | StartedBy            | AgentChain
 
 The second row is the NemesIIS session: threat intelligence first, then recon, detection authoring, and posture. To link the hunts to it, I match each query to a hunting call by the same agent at the same time. In my tenant, 722 of 761 agent hunts matched exactly one session, including every hunt by the Detection Authoring Agent.
 
-> The [query pack](https://github.com/pisinger/hunting/blob/main/perception-agent-hunting.md#link-agent-hunts-on-a-topic-to-their-session) has the full query that links hunts to sessions, and a version of the agent chain query that adds the playbook ID and inputs for sessions started through the MCP server.
+> The [query pack](https://github.com/pisinger/hunting/blob/main/perception-agent-activity/.perception-agent-activity.md#link-agent-hunts-on-a-topic-to-their-session) has the full query that links hunts to sessions, and a version of the agent chain query that adds the playbook ID and inputs for sessions started through the MCP server.
 {: .prompt-tip}
 
 ## 📡 What the agents touch beyond the hunting tool
 
-The tool run records left one question open: do they cover everything an agent reads? Matching both IDs of every agent against `GraphAPIAuditEvents`, the rest of `CloudAppEvents`, service principal sign-ins, and `CloudAuditEvents` for Azure answered it. They don't. The excerpt shows the shape of the query; the [query pack](https://github.com/pisinger/hunting/blob/main/perception-agent-hunting.md) has the full version with time windows and path normalization. It labels which of the two identities acted and skips expected noise, such as the agents' model turns (`CopilotInteraction`) and Purview search and authorization records.
+The tool run records left one question open: do they cover everything an agent reads? Matching both IDs of every agent against `GraphAPIAuditEvents`, the rest of `CloudAppEvents`, service principal sign-ins, and `CloudAuditEvents` for Azure answered it. They don't. The excerpt shows the shape of the query; the [query pack](https://github.com/pisinger/hunting/blob/main/perception-agent-activity/.perception-agent-activity.md) has the full version with time windows and path normalization. It labels which of the two identities acted and skips expected noise, such as the agents' model turns (`CopilotInteraction`) and Purview search and authorization records.
 
 ```kql
 // truncated - full query in the query pack

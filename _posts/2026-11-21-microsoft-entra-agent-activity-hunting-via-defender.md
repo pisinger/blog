@@ -10,7 +10,7 @@ render_with_liquid: false
 
 An agent identity can look quiet while the agent user it represents is busy. That distinction changes how I hunt Microsoft Entra agents: I want to know which agents are active, what they reach, what they change, and whether their activity fits the job they were built to do.
 
-I put the full set of tested queries in [my GitHub repository](https://github.com/pisinger/scripts-lib/blob/main/agentic/defender-agent-activity-hunting.md). It covers sign-ins, Microsoft Graph calls, lifecycle and permission events, alerts, risk, behavioral baselines, the agent runtime (Foundry agents, models, tools, and content safety), agent traffic through an AI gateway, and Copilot interactions. This post focuses on the hunting model and the signals I would start with rather than reproducing all 65 queries.
+I put the full set of tested queries in [my GitHub repository](https://github.com/pisinger/hunting/blob/main/defender-agent-activity/.defender-agent-activity.md). It covers sign-ins, Microsoft Graph calls, lifecycle and permission events, alerts, risk, behavioral baselines, the agent runtime (Foundry agents, models, tools, and content safety), agent traffic through an AI gateway, and Copilot interactions. This post focuses on the hunting model and the signals I would start with rather than reproducing all 65 queries.
 
 > **In short:** Follow every principal an agent can act as: the agent identity, the agent user, and for Foundry agents the shared project identity. Start from the Defender XDR tables, add the Sentinel tables for status and baselines, and treat new behavior on an established agent as a lead, not a verdict.
 {: .prompt-tip}
@@ -293,5 +293,5 @@ Use an appropriate longer-term collection path when you need retention beyond th
 
 Agent hunting works best when it follows the identity, the agent user, and, for Foundry agents, the shared project identity, then joins their activity to the resources, tools, models, permissions, and tasks they are expected to use. Start from the Defender XDR tables and add the Sentinel ones for status and baselines. Start with an inventory, learn the event shapes in your tenant, and baseline established agents before treating novelty as risk. 
 
-> The [complete query set](https://github.com/pisinger/scripts-lib/blob/main/agentic/defender-agent-activity-hunting.md) is the working reference, including the deeper hunts and caveats behind this overview.
+> The [complete query set](https://github.com/pisinger/hunting/blob/main/defender-agent-activity/.defender-agent-activity.md) is the working reference, including the deeper hunts and caveats behind this overview.
 {: .prompt-tip}
